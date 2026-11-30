@@ -1038,6 +1038,9 @@
     try { storage.setItem(STORE_KEY, JSON.stringify(rec)); } catch (e) { /* ignore */ }
     return rec;
   }
+  // share-welcome v1: true only when the query has exactly ref=share (the QR / link on a share image). Reads the
+  // address only; stores nothing, sends nothing.
+  function isShareRef(search) { return String(search || '').replace(/^\?/, '').split('&').some(function (kv) { return kv === 'ref=share'; }); }
   function paymentUrl(ref, link) { link = link || PAYMENT_LINK; return link + (link.indexOf('?') >= 0 ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(ref); }
 
   // ---------- QR code (v4): tiny on-device encoder, written for Zexley ----------
@@ -1177,6 +1180,7 @@
     // v6 (Discord)
     parseDiscord: parseDiscord, parseDce: parseDce, parseCsv: parseCsv, discordCsvRows: discordCsvRows, snowflakeMs: snowflakeMs, discordTsMs: discordTsMs, discordText: discordText,
     discordParsed: discordParsed, discordChannelInfo: discordChannelInfo, isDiscordRows: isDiscordRows, isDceJson: isDceJson, sniffJson: sniffJson, SELF_AWARDS: SELF_AWARDS, assignSelfAwards: assignSelfAwards, placesText: placesText };
+  api.isShareRef = isShareRef; // share-welcome v1
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
   root.Wrapped = api;
 
@@ -1824,6 +1828,15 @@
     for (var i = 0; i < n.length; i++) n[i].textContent = BRAND_NAME;
   }
 
+  // share-welcome v1: show the welcome line only for ?ref=share, and never on a payment return (?unlocked=, ?paid=).
+  // No cookie, no storage, no request; Close just hides it for this page view.
+  function showShareWelcome() {
+    var b = $('#share-welcome'); if (!b) return;
+    var q = root.location.search;
+    b.hidden = !(isShareRef(q) && !parseReturn(q));
+    var x = $('#share-welcome-close'); if (x) x.addEventListener('click', function () { b.hidden = true; });
+  }
+
   function init() {
     applyBrand();
     var drop = $('#drop'), file = $('#file');
@@ -1846,6 +1859,7 @@
     $('#forget').addEventListener('click', forgetNow);
     $('#saved-forget').addEventListener('click', forgetNow);
     $('#saved-open').addEventListener('click', function () { var s = store(), rec = s && loadRecord(s); $('#saved').hidden = true; if (rec && rec.stats) restore(rec); else setStatus('That saved recap has expired and was cleared.'); });
+    showShareWelcome();
     handleReturn();
     var touchX = null;
     $('#slides').addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });

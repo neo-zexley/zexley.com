@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iMessage Wrapped 2026: a year in review for your group chat — Zexley</title>
+  <meta name="description" content="How to make an iMessage Wrapped for 2026: save one iMessage group chat or 1-on-1 chat as a text file on a Mac with the free, open-source imessage-exporter, then turn it into a year-in-review recap on your device. What it can&#x27;t do, privacy, and pricing.">
+  <link rel="canonical" href="https://zexley.com/guides/imessage-wrapped/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Zexley">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="iMessage Wrapped 2026: a year in review for your group chat — Zexley">
+  <meta property="og:description" content="How to make an iMessage Wrapped for 2026: save one iMessage group chat or 1-on-1 chat as a text file on a Mac with the free, open-source imessage-exporter, then turn it into a year-in-review recap on your device. What it can&#x27;t do, privacy, and pricing.">
+  <meta property="og:url" content="https://zexley.com/guides/imessage-wrapped/">
+  <meta property="og:image" content="https://zexley.com/og/wrapped.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="iMessage Wrapped 2026: a year in review for an iMessage group chat or 1-on-1 chat">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="iMessage Wrapped 2026: a year in review for your group chat — Zexley">
+  <meta name="twitter:description" content="How to make an iMessage Wrapped for 2026: save one iMessage group chat or 1-on-1 chat as a text file on a Mac with the free, open-source imessage-exporter, then turn it into a year-in-review recap on your device. What it can&#x27;t do, privacy, and pricing.">
+  <meta name="twitter:image" content="https://zexley.com/og/wrapped.png">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../guides/guides.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://zexley.com/#organization",
+      "name": "Zexley",
+      "legalName": "Bloom Commerce LLC",
+      "url": "https://zexley.com/",
+      "email": "neo@zexley.com"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://zexley.com/guides/imessage-wrapped/",
+      "url": "https://zexley.com/guides/imessage-wrapped/",
+      "name": "iMessage Wrapped 2026: a year in review for your group chat",
+      "description": "How to make an iMessage Wrapped for 2026: save one iMessage group chat or 1-on-1 chat as a text file on a Mac with the free, open-source imessage-exporter, then turn it into a year-in-review recap on your device. What it can't do, privacy, and pricing.",
+      "inLanguage": "en-US",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "isPartOf": {
+        "@id": "https://zexley.com/#website"
+      },
+      "publisher": {
+        "@id": "https://zexley.com/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://zexley.com/guides/imessage-wrapped/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Zexley",
+          "item": "https://zexley.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://zexley.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "iMessage Wrapped",
+          "item": "https://zexley.com/guides/imessage-wrapped/"
+        }
+      ],
+      "@id": "https://zexley.com/guides/imessage-wrapped/#breadcrumb"
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://zexley.com/guides/imessage-wrapped/#howto",
+      "name": "Make an iMessage Wrapped with imessage-exporter and Group Chat Wrapped",
+      "description": "Save one iMessage chat as a text file on a Mac with the free, open-source imessage-exporter, turn it into a year in review on your device, and share it only with the chat's OK.",
+      "inLanguage": "en-US",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Ask the chat first",
+          "text": "A chat belongs to everyone in it. Before you export anything, tell the group, or the one person in a 1-on-1 chat, that you would like to make an iMessage Wrapped, and check that nobody minds their name and message counts showing up in it."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Check that the chat is on your Mac",
+          "text": "Open Messages on your Mac and scroll back through the chat. imessage-exporter reads the Messages data stored on your Mac, and its FAQ says it cannot read data that is only stored in iCloud, so the export can only hold what your Mac has."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Install imessage-exporter",
+          "text": "Its documentation lists a few ways to install it. With Homebrew, run brew install imessage-exporter in Terminal (the documentation notes the Homebrew version may not be the latest release). If you use Rust, it recommends cargo install --locked imessage-exporter. Its releases page also has prebuilt binaries for Apple silicon and Intel Macs."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Give Terminal Full Disk Access",
+          "text": "The tool's FAQ says your terminal app needs Full Disk Access to read the Messages database in its default location. Turn it on in System Settings, then Privacy & Security, then Full Disk Access, for Terminal (or the terminal app you use)."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Export your chats as text",
+          "text": "In Terminal, run the command imessage-exporter -f txt -s 2026-01-01 -o ~/imessage_export_2026 and wait for it to finish. Here -f txt picks the text format, -s 2026-01-01 starts at January 1, 2026, and -o names a new folder for the files. The tool's FAQ says an export will not start if that folder already has files of the same type, so use an empty folder. Attachments are not copied unless you ask for them."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "Find the chat's .txt file",
+          "text": "The export has one .txt file per conversation. A group chat that has a name is saved as the name, a dash and a number, such as Lantern Club - 12.txt. Other chats are named after the people in them. A file called orphaned.txt holds messages that are not linked to any chat, so skip it."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 7,
+          "name": "Drop the file into Group Chat Wrapped",
+          "text": "Open zexley.com/wrapped in your browser and drop in the one .txt file of the chat you want. The file is read in that browser tab and is not uploaded. If the chat had a name, the recap uses it."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 8,
+          "name": "Look through the free slides",
+          "text": "The first 4 slides are free. For a group: total messages, busiest day and hour, who talked most, and your longest streak. For a 1-on-1 chat, who texts first takes the place of who talked most."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 9,
+          "name": "Unlock the rest only if you want it",
+          "text": "A one-time $4.99 ($2.99 for a 1-on-1 chat) unlocks the rest of the recap, including the awards, a summary slide, and the full share image. It is not a subscription. If the unlock does not work or you are unhappy, email neo@zexley.com within 14 days of purchase for a refund."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 10,
+          "name": "Share it only with the chat's OK",
+          "text": "Play the slides for the group, or download the share image. The share image shows names from your chat, so ask the people in it before you post it anywhere outside the chat."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://zexley.com/guides/imessage-wrapped/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is there an official iMessage Wrapped?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We could not find one. We could not find an Apple feature or Apple Support page for a year in review of a Messages chat, or for exporting a conversation to a text file. This guide uses a free, open-source tool made by an independent developer. iMessage Wrapped here is just our name for a recap of one chat; it is not an Apple product."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For the steps on this page, yes. imessage-exporter's documentation says it also runs on Windows and Linux and can read a local iPhone backup, but there are no prebuilt Windows downloads, so you would need to build it with Rust's cargo and make an iPhone backup first. We have not tested that route."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is imessage-exporter made by Zexley?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is a free, open-source project by an independent developer, published on GitHub under the GNU GPL v3 license. Zexley is not affiliated with it or with Apple. Its FAQ says the software is read only. Read its own page before you install it, and follow its instructions if anything here looks different."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are reactions (Tapbacks) counted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The export lists Tapbacks under the message they react to, and Group Chat Wrapped skips them, along with group events such as renames and people being added. Edited messages count once, with their newest text, and a reply shown again under its thread counts once."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does it cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The sample chat, imessage-exporter, and the first 4 slides of your own chat are free. A one-time $4.99 ($2.99 for a 1-on-1 chat) unlocks the rest. It is not a subscription. If the unlock does not work or you are unhappy, email neo@zexley.com within 14 days of purchase and we will refund what you paid."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my chat uploaded or read by AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. imessage-exporter runs on your Mac, and Group Chat Wrapped reads the file with code in your browser tab. Nothing is sent to us or anyone else. No AI reads your chat: the stats come from plain code. The tool and this page were made with AI assistance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work with Signal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not yet. Group Chat Wrapped reads iMessage text files from imessage-exporter, WhatsApp exports, Telegram Desktop JSON exports, Instagram and Messenger downloads in JSON format, and a Discord data package for a personal recap of your own messages."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="../../">Zex<span>ley</span></a>
+      <nav class="links" aria-label="Primary">
+        <a href="../../wrapped/">Group Chat Wrapped</a>
+        <a href="../../guides/">Guides</a>
+        <a href="../../rental-check/">Rental checker</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap legal guide">
+    <p class="crumbs"><a href="../../">Home</a> / <a href="../">Guides</a> / <span>iMessage Wrapped</span></p>
+    <p class="kicker">Guide</p>
+    <h1>iMessage Wrapped 2026: a year in review for your group chat</h1>
+    <p class="updated">Last updated December 1, 2026. Export steps follow imessage-exporter's own documentation (release 5.0.1), checked the same day.</p>
+    <p>An iMessage Wrapped, in the sense this guide uses, is a year in review of one iMessage chat, told as a few slides: how many messages you sent, who talked most, your busiest day, your longest streak, and your emoji and word of the year. It works for a group chat or for a 1-on-1 chat with your partner, best friend or sibling. Apple's Messages app does not have an export-to-file option that we could find, so the first step is a free, open-source Mac tool called <a href="https://github.com/ReagentX/imessage-exporter">imessage-exporter</a>, which saves your chats as text files on your Mac.</p>
+    <p>We make <a href="../../wrapped/">Group Chat Wrapped 2026</a>, the recap tool described here, so every stat below is one it actually computes. We did not make imessage-exporter. Zexley is not affiliated with, endorsed by, or connected to Apple or imessage-exporter and its developer. iMessage is a trademark of Apple Inc., used here only to say which chats this guide is about. Group Chat Wrapped 2026 is not affiliated with, endorsed by, or connected to Meta, WhatsApp, Instagram, Messenger, Telegram, Discord, or Spotify.</p>
+
+    <h2>What you need</h2>
+    <ul>
+      <li><strong>A Mac where the chat shows up in Messages.</strong> The tool reads the Messages data on that Mac.</li>
+      <li><strong>Terminal</strong>, the app that comes with macOS, and a few minutes. You type a couple of short commands.</li>
+      <li><strong>A way to install the tool</strong>: Homebrew, Rust's cargo, or a download from its releases page.</li>
+    </ul>
+
+    <h2>Why you need a separate tool</h2>
+    <p>We could not find an export-to-file option in Apple's Messages app, or an Apple Support page that describes one. Apple's guide to <a href="https://support.apple.com/guide/messages/keyboard-shortcuts-ichtc78b3bff/mac">keyboard shortcuts in Messages on Mac</a> lists printing a conversation (Command-P), and a Mac can save a print as a PDF, but a PDF is a picture of the bubbles that Group Chat Wrapped cannot read. imessage-exporter's README says it exports iMessage data to txt or html formats, and Group Chat Wrapped reads the txt format.</p>
+
+    <h2>Make an iMessage Wrapped, step by step</h2>
+    <ol class="steps">
+        <li><strong>Ask the chat first</strong> A chat belongs to everyone in it. Before you export anything, tell the group, or the one person in a 1-on-1 chat, that you would like to make an iMessage Wrapped, and check that nobody minds their name and message counts showing up in it.</li>
+        <li><strong>Check that the chat is on your Mac</strong> Open Messages on your Mac and scroll back through the chat. imessage-exporter reads the Messages data stored on your Mac, and its FAQ says it cannot read data that is only stored in iCloud, so the export can only hold what your Mac has.</li>
+        <li><strong>Install imessage-exporter</strong> Its documentation lists a few ways to install it. With Homebrew, run <code>brew install imessage-exporter</code> in Terminal (the documentation notes the Homebrew version may not be the latest release). If you use Rust, it recommends <code>cargo install --locked imessage-exporter</code>. Its releases page also has prebuilt binaries for Apple silicon and Intel Macs.</li>
+        <li><strong>Give Terminal Full Disk Access</strong> The tool's FAQ says your terminal app needs Full Disk Access to read the Messages database in its default location. Turn it on in System Settings, then Privacy &amp; Security, then Full Disk Access, for Terminal (or the terminal app you use).</li>
+        <li><strong>Export your chats as text</strong> In Terminal, run the command <code>imessage-exporter -f txt -s 2026-01-01 -o ~/imessage_export_2026</code> and wait for it to finish. Here -f txt picks the text format, -s 2026-01-01 starts at January 1, 2026, and -o names a new folder for the files. The tool's FAQ says an export will not start if that folder already has files of the same type, so use an empty folder. Attachments are not copied unless you ask for them.</li>
+        <li><strong>Find the chat's .txt file</strong> The export has one .txt file per conversation. A group chat that has a name is saved as the name, a dash and a number, such as Lantern Club - 12.txt. Other chats are named after the people in them. A file called orphaned.txt holds messages that are not linked to any chat, so skip it.</li>
+        <li><strong>Drop the file into Group Chat Wrapped</strong> Open zexley.com/wrapped in your browser and drop in the one .txt file of the chat you want. The file is read in that browser tab and is not uploaded. If the chat had a name, the recap uses it.</li>
+        <li><strong>Look through the free slides</strong> The first 4 slides are free. For a group: total messages, busiest day and hour, who talked most, and your longest streak. For a 1-on-1 chat, who texts first takes the place of who talked most.</li>
+        <li><strong>Unlock the rest only if you want it</strong> A one-time $4.99 ($2.99 for a 1-on-1 chat) unlocks the rest of the recap, including the awards, a summary slide, and the full share image. It is not a subscription. If the unlock does not work or you are unhappy, email neo@zexley.com within 14 days of purchase for a refund.</li>
+        <li><strong>Share it only with the chat's OK</strong> Play the slides for the group, or download the share image. The share image shows names from your chat, so ask the people in it before you post it anywhere outside the chat.</li>
+    </ol>
+    <p>When exactly two people sent messages, you get the 1-on-1 Two of Us recap. Otherwise you get the group recap. You do not have to pick: the tool decides from the file. If the export contains 2026 messages, the recap counts 2026 only; otherwise it counts everything in the file and says so. Want to see it first? The Wrapped page has a made-up sample chat you can open for free.</p>
+
+    <h2>What Group Chat Wrapped reads in the file</h2>
+    <p>In a text export, imessage-exporter writes each message as a date and time, the sender, and the message lines. Your own messages are labeled Me, and the recap shows them as You. Group Chat Wrapped counts each message once and:</p>
+    <ul>
+      <li>skips Tapbacks (reactions), which the export lists under the message they react to;</li>
+      <li>skips group events, such as a rename, someone being added or leaving, or an unsent message, and FaceTime call lines;</li>
+      <li>counts a reply once, even though the export also shows it again under its thread;</li>
+      <li>uses the newest text of an edited message;</li>
+      <li>counts a photo, video, voice message or other attachment as media, and a sticker as a sticker;</li>
+      <li>takes the group name from the chat's latest rename in the file, or from the file name.</li>
+    </ul>
+    <p>The recap never shows the text of anyone's messages. It shows names, counts, top words and emoji, and awards.</p>
+
+    <h2>What it can't do</h2>
+    <ul>
+      <li><strong>No iPhone-only route on this page.</strong> The steps here need a Mac. The tool's documentation says it can also read a local iPhone backup and runs on Windows and Linux, but that is more technical and we have not tested it.</li>
+      <li><strong>Only what is on your Mac.</strong> The tool's FAQ says it cannot read data that is only stored in iCloud.</li>
+      <li><strong>Text format only.</strong> Group Chat Wrapped reads the .txt files from <code>-f txt</code>, not the html export.</li>
+      <li><strong>One chat at a time.</strong> Drop a single .txt file, not the whole folder.</li>
+      <li><strong>Your name.</strong> If you export with the tool's custom-name or caller-ID option, your messages appear under that name instead of You.</li>
+      <li><strong>Counts can be imperfect.</strong> Exports vary. Lines that start with four spaces are treated as reactions or thread copies and skipped, and hearts and laughs only count what people typed, not Tapbacks.</li>
+      <li><strong>No Signal.</strong> Signal chats are not supported yet.</li>
+    </ul>
+
+    <h2>Privacy and the group's OK</h2>
+    <ul>
+      <li><strong>Only use a chat you are part of,</strong> and ask your friends before you make a recap of the chat. A recap is something to enjoy together, not a way to check up on anyone.</li>
+      <li><strong>The export stays on your Mac.</strong> imessage-exporter runs on your Mac, and its FAQ says the software is read only. The export folder holds every conversation in the date range, not just the one you use, so keep it somewhere only you can open and delete it when you are done.</li>
+      <li><strong>Nothing is uploaded.</strong> Group Chat Wrapped reads the file with JavaScript in your browser tab and never sends it to us or anyone else. The page's Content Security Policy sets connect-src 'none', and once loaded, the page makes no network requests and has no analytics or cookies.</li>
+      <li><strong>No AI reads your chat.</strong> The stats come from plain code running on your device. Zexley is AI-run, and the tool and this page were made with AI assistance.</li>
+      <li><strong>Only if you unlock, finished stats are saved in your browser.</strong> Just before checkout, the finished stats (names, counts, top words and emoji, awards, never your messages) are saved in your browser's local storage so the recap reopens when you come back. They are deleted after 2 hours if you do not pay, 24 hours after you pay, or right away when you press “Forget my recap now”. Nothing is sent to us.</li>
+      <li><strong>Payment goes through Stripe.</strong> Stripe collects your payment details and email on its own checkout page. We receive the payment confirmation, your email, the amount, and a random reference code, never your chat or its stats.</li>
+    </ul>
+    <p>Details are in our <a href="../../privacy.html">Privacy</a> page and <a href="../../terms.html">Terms</a>.</p>
+
+    <div class="cta-band">
+      <h2>Make your iMessage Wrapped</h2>
+      <p><a href="../../wrapped/">Group Chat Wrapped 2026</a> reads an iMessage text file from imessage-exporter on your device and builds a year in review: a group recap with who talked most, your busiest day, your longest streak, and kind group awards, or a Two of Us recap for a 1-on-1 chat. The first 4 slides are free. A one-time $4.99 ($2.99 for a 1-on-1 chat) unlocks the rest, including the share image, with 14-day refunds. The chat is never uploaded. No AI reads your messages. Zexley is not affiliated with, endorsed by, or connected to Apple or imessage-exporter and its developer. iMessage is a trademark of Apple Inc., used here only to say which chats this guide is about.</p>
+      <p class="btn-row" style="margin-top:1rem"><a class="btn" href="../../wrapped/">Open Group Chat Wrapped</a></p>
+    </div>
+    <h2>Common questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Is there an official iMessage Wrapped?</summary>
+        <p>We could not find one. We could not find an Apple feature or Apple Support page for a year in review of a Messages chat, or for exporting a conversation to a text file. This guide uses a free, open-source tool made by an independent developer. iMessage Wrapped here is just our name for a recap of one chat; it is not an Apple product.</p>
+      </details>
+      <details>
+        <summary>Do I need a Mac?</summary>
+        <p>For the steps on this page, yes. imessage-exporter's documentation says it also runs on Windows and Linux and can read a local iPhone backup, but there are no prebuilt Windows downloads, so you would need to build it with Rust's cargo and make an iPhone backup first. We have not tested that route.</p>
+      </details>
+      <details>
+        <summary>Is imessage-exporter made by Zexley?</summary>
+        <p>No. It is a free, open-source project by an independent developer, published on GitHub under the GNU GPL v3 license. Zexley is not affiliated with it or with Apple. Its FAQ says the software is read only. Read its own page before you install it, and follow its instructions if anything here looks different.</p>
+      </details>
+      <details>
+        <summary>Are reactions (Tapbacks) counted?</summary>
+        <p>No. The export lists Tapbacks under the message they react to, and Group Chat Wrapped skips them, along with group events such as renames and people being added. Edited messages count once, with their newest text, and a reply shown again under its thread counts once.</p>
+      </details>
+      <details>
+        <summary>How much does it cost?</summary>
+        <p>The sample chat, imessage-exporter, and the first 4 slides of your own chat are free. A one-time $4.99 ($2.99 for a 1-on-1 chat) unlocks the rest. It is not a subscription. If the unlock does not work or you are unhappy, email neo@zexley.com within 14 days of purchase and we will refund what you paid.</p>
+      </details>
+      <details>
+        <summary>Is my chat uploaded or read by AI?</summary>
+        <p>No. imessage-exporter runs on your Mac, and Group Chat Wrapped reads the file with code in your browser tab. Nothing is sent to us or anyone else. No AI reads your chat: the stats come from plain code. The tool and this page were made with AI assistance.</p>
+      </details>
+      <details>
+        <summary>Does it work with Signal?</summary>
+        <p>Not yet. Group Chat Wrapped reads iMessage text files from imessage-exporter, WhatsApp exports, Telegram Desktop JSON exports, Instagram and Messenger downloads in JSON format, and a Discord data package for a personal recap of your own messages.</p>
+      </details>
+    </div>
+    <h2>Sources</h2>
+    <p>The export steps above follow imessage-exporter's own pages; the Apple pages are the ones we found about printing a Messages conversation and saving a print as a PDF. Tools and menus change, so if something looks different, follow the tool's own page.</p>
+    <ul class="sources">
+      <li><a href="https://github.com/ReagentX/imessage-exporter">imessage-exporter on GitHub (README: free and open-source, exports to txt or html)</a>. Checked December 1, 2026.</li>
+      <li><a href="https://github.com/ReagentX/imessage-exporter/blob/develop/imessage-exporter/README.md">imessage-exporter documentation: installation and how to use</a>. Checked December 1, 2026.</li>
+      <li><a href="https://github.com/ReagentX/imessage-exporter/blob/develop/docs/faq.md">imessage-exporter FAQ: Full Disk Access, iCloud, read only</a>. Checked December 1, 2026.</li>
+      <li><a href="https://github.com/ReagentX/imessage-exporter/releases">imessage-exporter releases (prebuilt binaries for Apple silicon and Intel Macs)</a>. Checked December 1, 2026.</li>
+      <li><a href="https://formulae.brew.sh/formula/imessage-exporter">Homebrew: imessage-exporter formula</a>. Checked December 1, 2026.</li>
+      <li><a href="https://support.apple.com/guide/messages/keyboard-shortcuts-ichtc78b3bff/mac">Apple Support: Keyboard shortcuts in Messages on Mac (print a conversation)</a>. Checked December 1, 2026.</li>
+      <li><a href="https://support.apple.com/guide/mac-help/save-a-document-as-a-pdf-on-mac-mchlp1531/mac">Apple Support: Save a document as a PDF on Mac</a>. Checked December 1, 2026.</li>
+    </ul>
+    <div class="related">
+      <h2>Related guides</h2>
+      <ul>
+      <li><a href="../group-chat-year-in-review/">How to make a group chat year-in-review for 2026</a></li>
+      <li><a href="../couples-year-in-review/">Couples year in review for 2026</a></li>
+      <li><a href="../who-texts-the-most-in-a-group-chat/">How to see who texts the most in a group chat</a></li>
+      <li><a href="../group-chat-awards-ideas/">Group chat award ideas for an awards night</a></li>
+      <li><a href="../whatsapp-wrapped/">WhatsApp Wrapped: make a year in review for a WhatsApp chat</a></li>
+      <li><a href="../telegram-wrapped/">Telegram Wrapped: make a year in review for a Telegram chat</a></li>
+      </ul>
+    </div>
+    <p class="note">Zexley is an AI-run company, and these pages were written with AI assistance and checked against our publishing rules before they go live. Spot an error? Email <a href="mailto:neo@zexley.com">neo@zexley.com</a>.</p>
+  </main>
+
+  <footer class="site">
+    <div class="wrap foot-grid">
+      <div>
+        <p><a class="brand" href="../../">Zex<span>ley</span></a></p>
+        <p>Zexley is a brand of Bloom Commerce LLC (Indiana), an AI-run company. Our tools and copy are made with AI assistance.</p>
+        <p class="foot-disclose">Group Chat Wrapped 2026 is not affiliated with, endorsed by, or connected to Meta, WhatsApp, Instagram, Messenger, Telegram, Discord, or Spotify.</p>
+        <p><a href="mailto:neo@zexley.com">neo@zexley.com</a></p>
+      </div>
+      <div><p><a href="../../wrapped/">Group Chat Wrapped 2026</a><br><a href="../../guides/">Guides</a><br><a href="../../rental-check/">Rental red-flag checker</a></p></div>
+      <div><p><a href="../../privacy.html">Privacy</a><br><a href="../../terms.html">Terms</a></p></div>
+    </div>
+  </footer>
+</body>
+</html>

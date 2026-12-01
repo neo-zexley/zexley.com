@@ -1,6 +1,7 @@
 /*
  * Group Chat Wrapped 2026 (BRAND_NAME below) — Zexley (assumed name of Bloom Commerce LLC)
  * Not affiliated with Meta, WhatsApp, Instagram, Messenger, Telegram, Discord, or Spotify.
+ * imessage-v1: also reads iMessage .txt files made by the free, open-source imessage-exporter. Not affiliated with Apple or that tool.
  * Reads WhatsApp "Export chat" text files, Telegram Desktop "Machine-readable JSON" exports,
  * and (v5 draft) Instagram / Facebook Messenger chats from Meta's "Download your information" JSON export.
  * v4 (published): share image includes a "Make yours" call-to-action and an on-device QR code.
@@ -538,6 +539,109 @@
     return { messages: msgs, dateOrder: 'ymd', groupName: nm ? (isDm ? nm : '#' + nm) : null, format: 'dce' };
   }
 
+  // ---------- iMessage (text files written by the free, open-source imessage-exporter, "-f txt") ----------
+  // imessage-v1 (Dec 1, 2026). Zexley is not affiliated with Apple or with imessage-exporter. Format verified from the tool's
+  // own txt templates and unit tests (releases 3.3.2 to 5.0.1):
+  //   "May 17, 2022  5:29:42 PM[ (Read by them after 1 hour, 49 seconds)]" / sender ("Me" = the person who exported) /
+  //   message lines / blank line. Tapbacks ("Tapbacks:" + "    Loved by Me") and threaded copies of replies are indented
+  //   4 spaces and skipped. Group events are one line "<timestamp> <text>" (system). Edits: "<timestamp> <first text>" then
+  //   "Edited 30 seconds later: <newer text>" (the newest text is used). Attachments are file-path lines.
+  var IM_MON = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
+  var IM_TS = '(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\\d{2}), (\\d{4}) ([ \\d]\\d):(\\d{2}):(\\d{2}) (AM|PM)';
+  var IM_HEADER_RE = new RegExp('^' + IM_TS + '(?: \\(Read by .+ after .*\\))?$');
+  var IM_INLINE_RE = new RegExp('^' + IM_TS + ' (.+)$');
+  var IM_SELF = 'You';
+  var IM_EXPRESSIVE_RE = /^Sent with (Confetti|Echo|Fireworks|Balloons|Heart|Lasers|Shooting Star|Sparkles|Spotlight|Slam|Loud|Gentle|Invisible Ink)$/;
+  var IM_EDITED_RE = /^Edited (?:\d+ (?:years?|days?|hours?|minutes?|seconds?)(?:, \d+ (?:years?|days?|hours?|minutes?|seconds?))*)? ?later: ([\s\S]*)$/;
+  var IM_UNSENT_RE = /^.+ unsent this message part(?: .+ after sending)?!$/;
+  var IM_PATH_RE = /^(?:\/|~\/|attachments\/|[A-Za-z]:\\).*\.[A-Za-z0-9]{2,5}$|\/Library\/Messages\/Attachments\//;
+  var IM_STICKER_RE = /^(?:[A-Z][A-Za-z]* )?Sticker from .+: /;
+  var IM_STATUS = { 'FaceTime': 1, 'Call Ended': 1, 'SharePlay Message': 1, 'Ended': 1, 'Started sharing location!': 1, 'Stopped sharing location!': 1 };
+  function imTime(m) {
+    var h = +m[4], ap = m[7];
+    if (ap === 'PM' && h < 12) h += 12;
+    if (ap === 'AM' && h === 12) h = 0;
+    return { y: +m[3], mo: IM_MON[m[1]], d: +m[2], h: h, mi: +m[5], s: +m[6] };
+  }
+  function imHeaderAt(lines, i) {
+    return IM_HEADER_RE.test(lines[i]) && i + 1 < lines.length && lines[i + 1].trim() !== '' && !/^\s/.test(lines[i + 1]) && !IM_HEADER_RE.test(lines[i + 1]) && !IM_INLINE_RE.test(lines[i + 1]);
+  }
+  function isIMessageText(text) {
+    var lines = String(text || '').replace(/^\ufeff/, '').replace(/\r\n?/g, '\n').split('\n').slice(0, 400), i, first = -1, pairs = 0;
+    for (i = 0; i < lines.length; i++) if (lines[i].trim() !== '') { first = i; break; }
+    if (first < 0 || !(IM_HEADER_RE.test(lines[first]) || IM_INLINE_RE.test(lines[first]))) return false;
+    for (i = first; i < lines.length; i++) if (imHeaderAt(lines, i)) pairs++;
+    return pairs >= 1;
+  }
+  function imBody(raw) {
+    var out = [], media = 0, sticker = 0, deleted = false, status = 0, other = 0, lastEdit = -1, i;
+    for (i = 0; i < raw.length; i++) {
+      var l = raw[i];
+      if (/^ {4}/.test(l)) continue;                    // tapbacks and threaded copies of replies
+      var t = l.trim();
+      if (!t) continue;
+      if (t === 'Tapbacks:' || t === 'This message responded to an earlier message.' || IM_EXPRESSIVE_RE.test(t) || /^Transcription: /.test(t)) continue;
+      if (t === 'This message was deleted from the conversation!') { deleted = true; continue; }
+      if (t === 'Translated from:') break;              // the original-language copy follows; keep the translation only
+      if (IM_UNSENT_RE.test(t)) { other++; continue; }
+      if (/^Unable to format (app message|announcement)/.test(t)) { other++; continue; }
+      if (t === 'Attachment missing!' || IM_PATH_RE.test(t)) { media++; continue; }
+      if (IM_STICKER_RE.test(t)) { sticker++; continue; }
+      if (IM_STATUS[t]) { status++; continue; }
+      var e = IM_INLINE_RE.exec(t);
+      if (e) { lastEdit = out.length; out.push(e[8]); continue; }            // first row of an edit history
+      var ed = IM_EDITED_RE.exec(t);
+      if (ed && lastEdit >= 0) { out[lastEdit] = ed[1]; continue; }        // a newer version of that text
+      out.push(t);
+    }
+    if (out.length > 1 && /^https?:\/\/\S+$/.test(out[0])) out = [out[0]]; // URL preview: link, title, summary -> the link only
+    return { text: out.join('\n'), media: media, sticker: sticker, deleted: deleted, status: status, other: other };
+  }
+  function parseIMessage(text) {
+    var lines = String(text || '').replace(/^\ufeff/, '').replace(/\r\n?/g, '\n').split('\n').map(function (l) { return clean(l).replace(/\s+$/, ''); });
+    var msgs = [], cur = null, i;
+    function flush() {
+      if (!cur) return;
+      var b = imBody(cur.body), tm = cur.tm, type = 'text', txt = b.text;
+      if (b.deleted) { type = 'deleted'; txt = ''; }
+      else if (txt) type = 'text';
+      else if (b.media) type = 'media';
+      else if (b.sticker) type = 'sticker';
+      else if (b.status) type = 'system';
+      else type = 'blank';
+      var m = { t: Date.UTC(tm.y, tm.mo - 1, tm.d, tm.h, tm.mi, tm.s), y: tm.y, mo: tm.mo, d: tm.d, h: tm.h, mi: tm.mi, sender: type === 'system' ? null : cur.sender, text: txt, type: type };
+      if (type === 'text' && (b.media || b.sticker)) m.att = true;
+      msgs.push(m);
+      cur = null;
+    }
+    for (i = 0; i < lines.length; i++) {
+      var l = lines[i];
+      if (imHeaderAt(lines, i)) {
+        flush();
+        var sender = lines[i + 1].trim();
+        cur = { tm: imTime(IM_HEADER_RE.exec(l)), sender: sender === 'Me' ? IM_SELF : sender, body: [] };
+        i++;
+        continue;
+      }
+      var a = IM_INLINE_RE.exec(l);
+      if (a && (!cur || i === 0 || lines[i - 1] === '')) {      // a group event line: "<timestamp> Ann added Bo to the conversation."
+        flush();
+        var tm = imTime(a);
+        msgs.push({ t: Date.UTC(tm.y, tm.mo - 1, tm.d, tm.h, tm.mi, tm.s), y: tm.y, mo: tm.mo, d: tm.d, h: tm.h, mi: tm.mi, sender: null, text: a[8].trim(), type: 'system' });
+        continue;
+      }
+      if (cur) cur.body.push(l);
+    }
+    flush();
+    msgs.sort(function (a, b) { return a.t - b.t; });
+    var groupName = null;
+    for (i = msgs.length - 1; i >= 0; i--) {
+      var gm = msgs[i].type === 'system' && /^(?:.+ named the conversation |The conversation was named )(.+)$/.exec(msgs[i].text);
+      if (gm) { groupName = gm[1]; break; }
+    }
+    return { messages: msgs, dateOrder: 'mdy', groupName: groupName, format: 'imessage' };
+  }
+
   // Picks the parser by content, not by file name: Meta-shaped JSON (sender_name / timestamp_ms) = Instagram or
   // Messenger, any other JSON = Telegram (its parser explains what is wrong), else WhatsApp text.
   // v6: a JSON array of { ID, Timestamp, Contents } (or a CSV with that header) = Discord data package messages;
@@ -561,6 +665,7 @@
     if (DC_CSV_HEAD_RE.test(head)) return 'discord';
     if (head.charAt(0) === '[') return 'whatsapp';
     if (/^<(!doctype html|html)/i.test(head)) return 'html';
+    if (isIMessageText(body)) return 'imessage'; // imessage-v1
     return 'whatsapp';
   }
   var DC_META_ERR = 'That is a Discord channel.json or index.json. It only names the channel. Drop the messages.json (or messages.csv) from the same folder, or better, the whole data package .zip.';
@@ -574,6 +679,7 @@
     var f = detectFormat(text);
     if (f === 'discord') return parseDiscord({ text: text }, opts);
     if (f === 'html') throw friendly('That looks like a web page, such as Telegram\'s HTML export. Export the chat again in Telegram Desktop and choose the format "Machine-readable JSON", then drop the result.json. (For Instagram or Messenger, request your information in JSON format, not HTML.)');
+    if (f === 'imessage') return parseIMessage(text); // imessage-v1
     return parseChat(text);
   }
 
@@ -1176,7 +1282,7 @@
     return Promise.resolve(p).then(function () { return 'shared'; }, function (err) { if (err && err.name === 'AbortError') return 'cancelled'; fallback(); return 'downloaded'; });
   }
 
-  var api = { parseChat: parseChat, parseTelegram: parseTelegram, flattenTgText: flattenTgText, detectFormat: detectFormat, parseAny: parseAny, computeStats: computeStats, assignAwards: assignAwards, readZipChat: readZipChat, readZipImport: readZipImport, parseMeta: parseMeta, fixMojibake: fixMojibake, isMetaJson: isMetaJson, metaThreads: metaThreads, inferDateOrder: inferDateOrder, AWARDS: AWARDS, MAX_AWARDS: MAX_AWARDS, plural: plural, featuredAwards: featuredAwards, fmtDate: fmtDate, fmtHour: fmtHour, PAYMENT_LINK: PAYMENT_LINK, PROTOTYPE_PREVIEW: PROTOTYPE_PREVIEW, PAIR_PAYMENT_LINK: PAIR_PAYMENT_LINK, PAIR_PRICE: PAIR_PRICE, PRICE: PRICE, PAIR_BRAND: PAIR_BRAND, pairStats: pairStats, isPair: isPair, planFor: planFor, covers: covers, priceFor: priceFor, linkFor: linkFor, brandFor: brandFor, firstTexter: firstTexter, BRAND_NAME: BRAND_NAME, STORE_KEY: STORE_KEY, PENDING_TTL_MS: PENDING_TTL_MS, PAID_TTL_MS: PAID_TTL_MS, slugify: slugify, shareFilename: shareFilename, toStoredStats: toStoredStats, saveRecord: saveRecord, loadRecord: loadRecord, forgetRecord: forgetRecord, markPaid: markPaid, parseReturn: parseReturn, paymentUrl: paymentUrl, qrEncode: qrEncode, drawQR: drawQR, QR_URL: QR_URL, shareFile: shareFile, canShareFiles: canShareFiles, shareImage: shareImage, SHARE_CTA: SHARE_CTA,
+  var api = { parseChat: parseChat, parseIMessage: parseIMessage, isIMessageText: isIMessageText, parseTelegram: parseTelegram, flattenTgText: flattenTgText, detectFormat: detectFormat, parseAny: parseAny, computeStats: computeStats, assignAwards: assignAwards, readZipChat: readZipChat, readZipImport: readZipImport, parseMeta: parseMeta, fixMojibake: fixMojibake, isMetaJson: isMetaJson, metaThreads: metaThreads, inferDateOrder: inferDateOrder, AWARDS: AWARDS, MAX_AWARDS: MAX_AWARDS, plural: plural, featuredAwards: featuredAwards, fmtDate: fmtDate, fmtHour: fmtHour, PAYMENT_LINK: PAYMENT_LINK, PROTOTYPE_PREVIEW: PROTOTYPE_PREVIEW, PAIR_PAYMENT_LINK: PAIR_PAYMENT_LINK, PAIR_PRICE: PAIR_PRICE, PRICE: PRICE, PAIR_BRAND: PAIR_BRAND, pairStats: pairStats, isPair: isPair, planFor: planFor, covers: covers, priceFor: priceFor, linkFor: linkFor, brandFor: brandFor, firstTexter: firstTexter, BRAND_NAME: BRAND_NAME, STORE_KEY: STORE_KEY, PENDING_TTL_MS: PENDING_TTL_MS, PAID_TTL_MS: PAID_TTL_MS, slugify: slugify, shareFilename: shareFilename, toStoredStats: toStoredStats, saveRecord: saveRecord, loadRecord: loadRecord, forgetRecord: forgetRecord, markPaid: markPaid, parseReturn: parseReturn, paymentUrl: paymentUrl, qrEncode: qrEncode, drawQR: drawQR, QR_URL: QR_URL, shareFile: shareFile, canShareFiles: canShareFiles, shareImage: shareImage, SHARE_CTA: SHARE_CTA,
     // v6 (Discord)
     parseDiscord: parseDiscord, parseDce: parseDce, parseCsv: parseCsv, discordCsvRows: discordCsvRows, snowflakeMs: snowflakeMs, discordTsMs: discordTsMs, discordText: discordText,
     discordParsed: discordParsed, discordChannelInfo: discordChannelInfo, isDiscordRows: isDiscordRows, isDceJson: isDceJson, sniffJson: sniffJson, SELF_AWARDS: SELF_AWARDS, assignSelfAwards: assignSelfAwards, placesText: placesText };
@@ -1227,8 +1333,13 @@
       var m = WA_LABEL_RE.exec(label);
       if (m) parsed.groupName = m[1];
     }
+    // imessage-v1: imessage-exporter names a chat that has a name "<name> - <number>.txt"; other file names are not used.
+    if (!parsed.groupName && label && parsed.format === 'imessage') {
+      var im = /^(?:.*[\\/])?(.+) - \d+\.txt$/i.exec(label);
+      if (im) parsed.groupName = im[1];
+    }
     var S = computeStats(parsed);
-    if (S.empty) { setStatus((parsed.format === 'discord' ? 'We could not find any messages from you in that Discord file. Make sure your data request included Messages, then drop the whole data package .zip (or a messages.json from inside its Messages folder).' : parsed.format === 'dce' ? 'We could not find any messages in that file.' : parsed.format === 'telegram' ? 'We could not find any messages in that Telegram export. Make sure it is a group or chat export from Telegram Desktop in the "Machine-readable JSON" format.' : parsed.format === 'meta' ? 'We could not find any messages in that Instagram or Messenger chat. Make sure your download includes Messages and covers the dates you want.' : 'We could not find any chat messages in that file. Make sure it is a WhatsApp "Export chat" file (.txt or .zip), a Telegram Desktop JSON export (result.json), an Instagram / Messenger JSON download (.zip or message_1.json), or a Discord data package (.zip, messages.json or messages.csv).'), true); return; }
+    if (S.empty) { setStatus((parsed.format === 'discord' ? 'We could not find any messages from you in that Discord file. Make sure your data request included Messages, then drop the whole data package .zip (or a messages.json from inside its Messages folder).' : parsed.format === 'dce' ? 'We could not find any messages in that file.' : parsed.format === 'telegram' ? 'We could not find any messages in that Telegram export. Make sure it is a group or chat export from Telegram Desktop in the "Machine-readable JSON" format.' : parsed.format === 'meta' ? 'We could not find any messages in that Instagram or Messenger chat. Make sure your download includes Messages and covers the dates you want.' : parsed.format === 'imessage' ? 'We could not find any messages in that iMessage file. Make sure it is one conversation\u2019s .txt file from imessage-exporter (made with -f txt), not orphaned.txt.' : 'We could not find any chat messages in that file. Make sure it is a WhatsApp "Export chat" file (.txt or .zip), a Telegram Desktop JSON export (result.json), an Instagram / Messenger JSON download (.zip or message_1.json), a Discord data package (.zip, messages.json or messages.csv), or an iMessage .txt file from imessage-exporter.'), true); return; }
     $('#picker').hidden = true;
     state.stats = S;
     state.unlocked = state.paidMarker && covers(state.paidPlan, S);

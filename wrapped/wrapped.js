@@ -1181,6 +1181,25 @@
     parseDiscord: parseDiscord, parseDce: parseDce, parseCsv: parseCsv, discordCsvRows: discordCsvRows, snowflakeMs: snowflakeMs, discordTsMs: discordTsMs, discordText: discordText,
     discordParsed: discordParsed, discordChannelInfo: discordChannelInfo, isDiscordRows: isDiscordRows, isDceJson: isDceJson, sniffJson: sniffJson, SELF_AWARDS: SELF_AWARDS, assignSelfAwards: assignSelfAwards, placesText: placesText };
   api.isShareRef = isShareRef; // share-welcome v1
+  // share-loop v2: "Share the link" shares ONLY the page link and a one-line invite (never chat content, names or stats).
+  // Web Share API when present, else the clipboard, else the link is shown to copy by hand. No storage, no request, no tracking.
+  var INVITE_TEXT = 'Make a year-in-review recap for your group chat. It runs on your device, and your chat is never uploaded.';
+  function inviteData() { return { title: BRAND_NAME, text: INVITE_TEXT, url: QR_URL }; }
+  // Resolves 'shared', 'cancelled', 'copied' or 'manual' (no share sheet and no clipboard: show the link).
+  function shareInvite(nav) {
+    var d = inviteData(), line = d.text + ' ' + d.url;
+    function copy() {
+      var c = nav && nav.clipboard, p; if (!c || typeof c.writeText !== 'function') return Promise.resolve('manual');
+      try { p = c.writeText(line); } catch (e) { return Promise.resolve('manual'); }
+      return Promise.resolve(p).then(function () { return 'copied'; }, function () { return 'manual'; });
+    }
+    var ok = false; try { ok = !!(nav && typeof nav.share === 'function' && (typeof nav.canShare !== 'function' || nav.canShare(d))); } catch (e) { ok = false; }
+    if (!ok) return copy();
+    var p; try { p = nav.share(d); } catch (e) { return copy(); }
+    return Promise.resolve(p).then(function () { return 'shared'; }, function (err) { return err && err.name === 'AbortError' ? 'cancelled' : copy(); });
+  }
+  function inviteMessage(r) { return r === 'copied' ? 'Link copied: \u201c' + INVITE_TEXT + ' ' + QR_URL + '\u201d Nothing from your chat is included.' : r === 'manual' ? 'Copy this link to share it: ' + QR_URL + ' (nothing from your chat is included)' : ''; }
+  api.INVITE_TEXT = INVITE_TEXT; api.inviteData = inviteData; api.shareInvite = shareInvite; api.inviteMessage = inviteMessage;
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
   root.Wrapped = api;
 
@@ -1819,6 +1838,13 @@
     b.addEventListener('click', nativeShare);
   }
   api.drawShare = drawShare; api.nativeShare = nativeShare;
+  // share-loop v2: wire the invite button; the status line shows only the invite text + link.
+  function setupInviteButton() {
+    var b = $('#share-link'), m = $('#share-link-msg'); if (!b) return;
+    b.addEventListener('click', function () {
+      return shareInvite(root.navigator).then(function (r) { api.lastInviteResult = r; if (m) { m.textContent = inviteMessage(r); m.hidden = !m.textContent; } return r; });
+    });
+  }
 
   function reset() { state = { stats: null, slides: [], idx: 0, unlocked: false, paidMarker: state.paidMarker, paidPlan: state.paidPlan }; $('#deck-msg').hidden = true; $('#slides').textContent = ''; $('#deck').hidden = true; $('#intro').hidden = false; $('#paynote').hidden = true; $('#file').value = ''; $('#picker').hidden = true; setStatus(''); }
 
@@ -1852,6 +1878,7 @@
     doc.addEventListener('keydown', function (e) { if ($('#deck').hidden) return; if (e.key === 'ArrowRight') show(state.idx + 1); if (e.key === 'ArrowLeft') show(state.idx - 1); });
     $('#share').addEventListener('click', downloadShare);
     setupShareButton();
+    setupInviteButton(); // share-loop v2
     $('#restart').addEventListener('click', reset);
     $('#preview-unlock').addEventListener('click', function () { state.unlocked = true; applyLock(); $('#paynote').hidden = true; });
     $('#paynote-close').addEventListener('click', function () { $('#paynote').hidden = true; });

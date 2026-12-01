@@ -257,10 +257,12 @@ background:radial-gradient(circle at 20% 10%,rgba(217,164,65,.28),transparent 40
     <div class="deck-actions">
       <button class="btn" id="share-native" type="button" hidden>Share image</button>
       <button class="btn" id="share" type="button">Download share image</button>
+      <button class="btn btn-ghost" id="share-link" type="button">Share the link (no chat info)</button>
       <button class="btn btn-ghost" id="restart" type="button">Start over (clears the chat)</button>
       <button class="btn btn-ghost" id="forget" type="button">Forget my recap now</button>
     </div>
     <p class="small" style="text-align:center">The share image is made on your device. It shows names from your chat and a QR code that links to zexley.com/wrapped, so share it with your group, kindly.</p>
+    <p class="small" id="share-link-msg" role="status" hidden style="text-align:center"></p>
   </section>
 </main>
 

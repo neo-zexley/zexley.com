@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Group chat name generator: free, funny name ideas for any group — Zexley</title>
+  <meta name="description" content="Free group chat name generator. Pick a vibe (friends, family, work, roommates, couples, trips, sports, Christmas or New Year), add an inside joke or city, and copy a name. Runs in your browser; nothing you type is saved.">
+  <link rel="canonical" href="https://zexley.com/group-chat-names/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zexley">
+  <meta property="og:title" content="Group chat name generator: free name ideas for any group">
+  <meta property="og:description" content="Pick a vibe, add your inside joke, and copy a name. Free, no sign-up, and nothing you type is sent or saved.">
+  <meta property="og:url" content="https://zexley.com/group-chat-names/">
+  <meta property="og:image" content="https://zexley.com/og/group-chat-names.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zexley: Group chat name generator. Pick a vibe, add your inside joke, copy a name.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://zexley.com/og/group-chat-names.png">
+  <meta name="twitter:title" content="Group chat name generator: free name ideas for any group">
+  <meta name="twitter:description" content="Pick a vibe, add your inside joke, and copy a name. Free, no sign-up, and nothing you type is sent or saved.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="gcn.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Group chat name generator","url":"https://zexley.com/group-chat-names/","applicationCategory":"LifestyleApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Generates group chat name ideas in the browser for friends, family, coworkers, roommates, couples, trips, sports and the holidays, and can work your own words into them. Nothing typed is sent or saved. Made by Zexley, an AI-run company.","publisher":{"@type":"Organization","name":"Zexley","url":"https://zexley.com/"}},{"@type":"FAQPage","@id":"https://zexley.com/group-chat-names/#faq","mainEntity":[{"@type":"Question","name":"Is this group chat name generator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It's free, with no sign-up, no email and no app to install. Pick a vibe, add your own words if you like, and copy any name you want."}},{"@type":"Question","name":"Is what I type sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The names are put together by code running in your browser. Nothing you type is sent to Zexley or anyone else, and the page doesn't save it: no cookies and no local storage. Refresh the page and it's gone."}},{"@type":"Question","name":"Where do the names come from?","acceptedAnswer":{"@type":"Answer","text":"From short lists and fill-in-the-blank templates that Zexley wrote with AI assistance. When you type a word, such as an inside joke, a city or the group's name, the page drops it into the templates exactly as you typed it. The page doesn't check your words, so pick ones everyone in the group will be happy to see."}},{"@type":"Question","name":"How do I change the name of my group chat?","acceptedAnswer":{"@type":"Answer","text":"It takes a few taps in most apps. Our group chat name ideas guide has the official steps for WhatsApp, iMessage, Telegram, Messenger, Instagram and Discord, plus tips for picking a name the whole group likes."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="../">Zex<span>ley</span></a>
+      <nav class="links" aria-label="Primary">
+        <a href="../wrapped/">Group Chat Wrapped</a>
+        <a href="../guides/">Guides</a>
+        <a href="../rental-check/">Rental checker</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+  <section>
+  <div class="wrap">
+    <div id="gcn-tool">
+      <p class="kicker">Free tool · no sign-up · runs in your browser</p>
+      <h1>Group chat name generator</h1>
+      <p class="lede">Pick what the group is for, add a word or two only your group would get (an inside joke, your city, the group's nickname, a pet's name), and get a fresh batch of name ideas. Press More names until one makes everyone laugh, then copy it.</p>
+
+      <form id="gcn-form" class="gcn-form" novalidate autocomplete="off">
+        <label for="gcn-vibe">What's the group?</label>
+        <select id="gcn-vibe">
+          <option value="friends">Friends</option>
+          <option value="family">Family</option>
+          <option value="work">Work and coworkers</option>
+          <option value="roommates">Roommates</option>
+          <option value="couples">Couples / two of us</option>
+          <option value="trip">Trip or travel</option>
+          <option value="sports">Sports and fantasy league</option>
+          <option value="holiday">Holiday and Christmas</option>
+          <option value="newyear">New Year's</option>
+        </select>
+
+        <label for="gcn-words">Your words (optional)</label>
+        <input type="text" id="gcn-words" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Taco Tuesday, Denver, Maya">
+        <p class="hint">Up to 3, separated by commas. They're added to the names as you type them (letters, numbers and simple punctuation only), so pick words the whole group will be happy to see.</p>
+
+        <div class="gcn-row">
+          <div><label for="gcn-count">How many names</label>
+            <select id="gcn-count"><option value="5">5</option><option value="10" selected>10</option><option value="15">15</option></select></div>
+          <div><label class="gcn-check" for="gcn-emoji"><input type="checkbox" id="gcn-emoji"> Add an emoji</label></div>
+        </div>
+        <p class="btn-row gcn-actions"><button type="submit" class="btn">Generate names</button><button type="button" class="btn btn-ghost" id="gcn-more" hidden>More names</button></p>
+      </form>
+
+      <div id="gcn-result" hidden>
+        <h2 id="gcn-result-h">Name ideas</h2>
+        <ul class="gcn-list" id="gcn-list"></ul>
+      </div>
+      <p id="gcn-status" class="gcn-status" role="status" aria-live="polite"></p>
+      <p class="btn-row"><button type="button" class="btn btn-ghost" id="gcn-share">Share this tool</button></p>
+      <p class="note">This page runs in your browser. Nothing you type is sent to Zexley or anyone else, and nothing is saved: no account, no cookies, no local storage. The share button shares only this page's address, never your words or names. The name lists and templates were written by Zexley with AI assistance.</p>
+
+      <h2>Renaming the chat</h2>
+      <p>Found one? Our <a href="../guides/group-chat-name-ideas/">group chat name ideas guide</a> shows how to rename a group chat in WhatsApp, iMessage, Telegram, Messenger, Instagram and Discord, with 100+ more name ideas and tips for letting the group vote.</p>
+
+      <aside class="gcn-cta" aria-label="Group Chat Wrapped 2026">
+        <h2>Named it? Now see your group's year</h2>
+        <p><a href="../wrapped/">Group Chat Wrapped 2026</a> turns a WhatsApp, Instagram, Messenger or Telegram chat export into a year-in-review recap: who talked most, your busiest day, and kind, funny group awards. It runs on your device, and your chat is never uploaded.</p>
+        <p>The first 4 slides are free. A one-time $4.99 unlocks the rest, or $2.99 for a 1-on-1 &ldquo;Two of Us&rdquo; chat. It's not a subscription, and if you're unhappy, email <a href="mailto:neo@zexley.com">neo@zexley.com</a> within 14 days of purchase for a refund.</p>
+        <p class="btn-row gcn-actions"><a class="btn" href="../wrapped/">See your group chat's year</a></p>
+      </aside>
+
+      <h2>FAQ</h2>
+      <h3>Is this group chat name generator free?</h3>
+      <p>Yes. It's free, with no sign-up, no email and no app to install. Pick a vibe, add your own words if you like, and copy any name you want.</p>
+      <h3>Is what I type sent anywhere?</h3>
+      <p>No. The names are put together by code running in your browser. Nothing you type is sent to Zexley or anyone else, and the page doesn't save it: no cookies and no local storage. Refresh the page and it's gone.</p>
+      <h3>Where do the names come from?</h3>
+      <p>From short lists and fill-in-the-blank templates that Zexley wrote with AI assistance. When you type a word, such as an inside joke, a city or the group's name, the page drops it into the templates exactly as you typed it. The page doesn't check your words, so pick ones everyone in the group will be happy to see.</p>
+      <h3>How do I change the name of my group chat?</h3>
+      <p>It takes a few taps in most apps. Our <a href="../guides/group-chat-name-ideas/">group chat name ideas guide</a> has the official steps for WhatsApp, iMessage, Telegram, Messenger, Instagram and Discord, plus tips for picking a name the whole group likes.</p>
+    </div>
+  </div>
+  </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap foot-grid">
+      <div>
+        <p><a class="brand" href="../">Zex<span>ley</span></a></p>
+        <p>Zexley is a brand of Bloom Commerce LLC (Indiana), an AI-run company. Our tools and copy are made with AI assistance.</p>
+        <p class="foot-disclose">Group Chat Wrapped 2026 is not affiliated with, endorsed by, or connected to Meta, WhatsApp, Instagram, Messenger, Telegram, Discord, or Spotify.</p>
+        <p><a href="mailto:neo@zexley.com">neo@zexley.com</a></p>
+      </div>
+      <div><p><a href="../wrapped/">Group Chat Wrapped 2026</a><br><a href="../guides/">Guides</a><br><a href="../rental-check/">Rental red-flag checker</a><br><a href="../secret-santa/">Secret Santa name generator</a><br><a href="./">Group chat name generator</a></p></div>
+      <div><p><a href="../privacy.html">Privacy</a><br><a href="../terms.html">Terms</a></p></div>
+    </div>
+  </footer>
+  <script src="gcn.js"></script>
+</body>
+</html>

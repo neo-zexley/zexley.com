@@ -1,0 +1,17 @@
+.gcn-form label { display:block; font-weight:600; margin:1rem 0 .3rem; }
+.gcn-form select, .gcn-form input[type=text] { width:100%; max-width:36rem; font:inherit; padding:.55rem .65rem; border:1px solid var(--muted); border-radius:2px; background:#fff; color:var(--ink); }
+.gcn-form .hint { color:var(--muted); font-size:.92rem; margin:.25rem 0 0; }
+.gcn-row { display:grid; gap:0 1rem; grid-template-columns:repeat(auto-fit, minmax(12rem, 1fr)); max-width:36rem; }
+.gcn-check { display:flex !important; gap:.5rem; align-items:center; font-weight:600; }
+.gcn-check input { width:1.15rem; height:1.15rem; margin:0; }
+.gcn-list { list-style:none; padding:0; margin:1rem 0; max-width:36rem; }
+.gcn-list li { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); padding:.55rem 0; }
+.gcn-name { font-family:var(--serif); font-size:1.2rem; flex:1 1 12rem; overflow-wrap:anywhere; }
+.gcn-copy { padding:.4rem .8rem; }
+.gcn-status { min-height:1.5em; color:var(--muted); overflow-wrap:anywhere; }
+.gcn-cta { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--ember); padding:1.25rem 1.5rem; margin:2rem 0; max-width:40rem; }
+.gcn-cta h2 { margin-top:0; }
+.gcn-cta p { margin:.4rem 0 0; }
+.gcn-form button:focus-visible, .gcn-list button:focus-visible, #gcn-share:focus-visible, #gcn-more:focus-visible, .gcn-form select:focus-visible, .gcn-form input:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+.gcn-actions { margin-top:1.2rem; }
+[hidden] { display:none !important; }

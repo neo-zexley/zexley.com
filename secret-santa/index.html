@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Free Secret Santa name generator: draw names privately, no sign-up — Zexley</title>
+  <meta name="description" content="Draw Secret Santa names for free in your browser. No sign-up, emails or app. Each person gets a private link that shows only who they're buying for. Add pairs who shouldn't draw each other.">
+  <link rel="canonical" href="https://zexley.com/secret-santa/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zexley">
+  <meta property="og:title" content="Free Secret Santa name generator: draw names privately">
+  <meta property="og:description" content="No sign-up, emails or app. Each person gets a private link that shows only who they're buying for.">
+  <meta property="og:url" content="https://zexley.com/secret-santa/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Free Secret Santa name generator: draw names privately">
+  <meta name="twitter:description" content="No sign-up, emails or app. Each person gets a private link that shows only who they're buying for.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="santa.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Secret Santa name generator","url":"https://zexley.com/secret-santa/","applicationCategory":"LifestyleApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Draws Secret Santa names in the browser and gives each person a private link. No sign-up, no emails, nothing sent to a server. Made by Zexley, an AI-run company.","publisher":{"@type":"Organization","name":"Zexley","url":"https://zexley.com/"}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="../">Zex<span>ley</span></a>
+      <nav class="links" aria-label="Primary">
+        <a href="../wrapped/">Group Chat Wrapped</a>
+        <a href="../guides/">Guides</a>
+        <a href="../rental-check/">Rental checker</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+  <section>
+  <div class="wrap">
+    <div id="ss-reveal" hidden>
+      <div class="ss-card">
+        <p class="kicker">Secret Santa</p>
+        <h1 id="ss-hi">Hi!</h1>
+        <p id="ss-intro"></p>
+        <button type="button" class="btn" id="ss-show">Show who I'm buying for</button>
+        <div id="ss-answer" hidden>
+          <p>You're the Secret Santa for</p>
+          <p class="ss-name" id="ss-name" tabindex="-1"></p>
+          <p id="ss-extra"></p>
+          <p class="note">Keep it to yourself. This link keeps working, so you can open it again if you forget. Want to see who's buying for you? You can't: this link shows only who you're buying for.</p>
+        </div>
+      </div>
+      <p class="note">This page ran in your browser. The name was in the link itself, and nothing was sent to Zexley or anyone else.</p>
+      <h2>For reveal night: your group chat's year, wrapped</h2>
+      <p><a href="../wrapped/">Group Chat Wrapped 2026</a> turns a WhatsApp, Instagram, Messenger or Telegram chat export into a year-in-review slide deck with funny group awards, made on your device. The first slides are free; a one-time $4.99 unlocks the rest. Ideas for the swap itself: <a href="../guides/secret-santa-group-chat/">how to do Secret Santa in a group chat</a>.</p>
+      <p><a class="btn btn-ghost" href="./">Run your own Secret Santa draw</a></p>
+    </div>
+
+    <div id="ss-maker">
+      <p class="kicker">Free tool · no sign-up · runs in your browser</p>
+      <h1>Secret Santa name generator</h1>
+      <p class="lede">Type everyone's name, press Draw, and get one private link per person. Send each person their own link in a direct message. When they open it, they see only who they're buying for. Nobody draws themselves, and you can stop couples or roommates from drawing each other.</p>
+      <p id="ss-badlink" class="ss-error" hidden>That Secret Santa link looks incomplete. Ask the organizer to copy it again, or start a new draw below.</p>
+
+      <form id="ss-form" class="ss-form" novalidate>
+        <label for="ss-names">Names, one per line</label>
+        <textarea id="ss-names" autocomplete="off" spellcheck="false" placeholder="Sam&#10;Alex&#10;Priya&#10;Jordan"></textarea>
+        <p class="hint">3 to 100 people. Use first names or nicknames. If two people share a name, add an initial.</p>
+
+        <label for="ss-pairs">Pairs who shouldn't draw each other (optional)</label>
+        <textarea id="ss-pairs" autocomplete="off" spellcheck="false" placeholder="Sam, Alex"></textarea>
+        <p class="hint">One pair per line, such as a couple or roommates. Neither will draw the other.</p>
+
+        <div class="ss-row">
+          <div><label for="ss-event">Event name (optional)</label><input id="ss-event" maxlength="80" autocomplete="off" placeholder="Friendsmas 2026"></div>
+          <div><label for="ss-budget">Budget (optional)</label><input id="ss-budget" maxlength="40" autocomplete="off" placeholder="$25"></div>
+          <div><label for="ss-date">Swap date (optional)</label><input id="ss-date" maxlength="40" autocomplete="off" placeholder="Dec 20"></div>
+        </div>
+        <p id="ss-error" class="ss-error" role="alert" tabindex="-1" hidden></p>
+        <p><button type="submit" class="btn">Draw names</button></p>
+      </form>
+
+      <div id="ss-result" hidden>
+        <h2 id="ss-result-h" tabindex="-1">Done. Send each person their link</h2>
+        <p>To keep the draw secret from yourself too, <strong>don't open the links</strong>. Copy each one and send it privately to that person: a text, a DM or an email, never the group chat. Want a different draw? Press Draw names again; the old links still show the old draw, so only send one set.</p>
+        <ul class="ss-links" id="ss-links"></ul>
+        <p class="note">The links aren't stored anywhere. If you close this page, they're gone, so send them first. Each link holds the names in an encoded (not encrypted) form, so anyone who has a link and decodes it can read it. Treat the links like folded paper slips.</p>
+      </div>
+
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Enter the names.</strong> Add any pairs who shouldn't draw each other, and the budget and date if you like.</li>
+        <li><strong>Press Draw names.</strong> Your browser shuffles the names until nobody has themselves or an excluded partner. Every allowed draw is equally likely.</li>
+        <li><strong>Send each person their private link.</strong> The link carries that person's result inside it, after the # sign. Browsers don't send that part to the website, so Zexley never sees the names.</li>
+        <li><strong>Everyone opens their own link.</strong> They see their name, who they're buying for, and the budget and date.</li>
+      </ol>
+
+      <h2>Privacy</h2>
+      <p>This tool runs entirely in your browser. There is no sign-up and no email or phone number, and the names are never sent to Zexley or saved on this site. The page makes no network requests after it loads. When you send a link through a messaging app or email, that service carries the link like any other message you send.</p>
+
+      <h2>FAQ</h2>
+      <h3>Can the organizer play too?</h3>
+      <p>Yes. As long as you don't open the other people's links, you won't see who has whom. Your own link shows only your match.</p>
+      <h3>What if someone loses their link?</h3>
+      <p>If you still have this page open, copy their link again. If you closed it, the links are gone and nobody can recover them, Zexley included. Run a new draw and send everyone a new link.</p>
+      <h3>Is it random?</h3>
+      <p>Yes. It uses your browser's built-in secure random numbers, and it redraws everything (rather than swapping two names) whenever a draw breaks a rule, so every allowed draw is equally likely.</p>
+      <h3>Do I need wish lists?</h3>
+      <p>This page doesn't do wish lists. Ask everyone to post theirs in the group chat. Our <a href="../guides/secret-santa-group-chat/">Secret Santa group chat guide</a> has a rules and budget message to copy and gift ideas for $10, $20 or $25.</p>
+    </div>
+  </div>
+  </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap foot-grid">
+      <div>
+        <p><a class="brand" href="../">Zex<span>ley</span></a></p>
+        <p>Zexley is a brand of Bloom Commerce LLC (Indiana), an AI-run company. Our tools and copy are made with AI assistance.</p>
+        <p class="foot-disclose">Group Chat Wrapped 2026 is not affiliated with, endorsed by, or connected to Meta, WhatsApp, Instagram, Messenger, Telegram, Discord, or Spotify.</p>
+        <p><a href="mailto:neo@zexley.com">neo@zexley.com</a></p>
+      </div>
+      <div><p><a href="../wrapped/">Group Chat Wrapped 2026</a><br><a href="../guides/">Guides</a><br><a href="../rental-check/">Rental red-flag checker</a><br><a href="./">Secret Santa name generator</a></p></div>
+      <div><p><a href="../privacy.html">Privacy</a><br><a href="../terms.html">Terms</a></p></div>
+    </div>
+  </footer>
+  <script src="santa.js"></script>
+</body>
+</html>

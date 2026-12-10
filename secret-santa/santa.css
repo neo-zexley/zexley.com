@@ -1,0 +1,14 @@
+.ss-form label { display:block; font-weight:600; margin:1rem 0 .3rem; }
+.ss-form textarea, .ss-form input { width:100%; max-width:36rem; font:inherit; padding:.55rem .65rem; border:1px solid var(--muted); border-radius:2px; background:#fff; color:var(--ink); }
+.ss-form textarea { min-height:9rem; }
+.ss-form .hint { color:var(--muted); font-size:.92rem; margin:.25rem 0 0; }
+.ss-row { display:grid; gap:0 1rem; grid-template-columns:repeat(auto-fit, minmax(12rem, 1fr)); max-width:36rem; }
+.ss-error { border-left:4px solid var(--ember); background:var(--card); padding:.7rem 1rem; margin:1rem 0; }
+.ss-links { list-style:none; padding:0; margin:1rem 0; max-width:36rem; }
+.ss-links li { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); padding:.55rem 0; }
+.ss-who { font-weight:600; flex:1 1 12rem; overflow-wrap:anywhere; }
+.ss-copy { padding:.4rem .8rem; }
+.ss-card { background:var(--card); border:1px solid var(--line); padding:1.5rem; max-width:36rem; }
+.ss-name { font-family:var(--serif); font-size:2.4rem; line-height:1.15; margin:.4rem 0; overflow-wrap:anywhere; }
+.ss-form button:focus-visible, .ss-links button:focus-visible, .ss-card button:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+[hidden] { display:none !important; }

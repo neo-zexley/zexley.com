@@ -1,0 +1,26 @@
+.mlt-form label, .mlt-group label { display:block; font-weight:600; margin:1rem 0 .3rem; }
+.mlt-form select, .mlt-group textarea { width:100%; max-width:36rem; font:inherit; padding:.55rem .65rem; border:1px solid var(--muted); border-radius:2px; background:#fff; color:var(--ink); box-sizing:border-box; }
+.mlt-form select { max-width:12rem; }
+.mlt-group textarea { min-height:8rem; resize:vertical; }
+.mlt-vibes { border:0; padding:0; margin:1rem 0 0; min-width:0; }
+.mlt-vibes legend { font-weight:600; padding:0; margin-bottom:.4rem; }
+.mlt-chips { display:flex; flex-wrap:wrap; gap:.5rem; max-width:40rem; }
+.mlt-chip { display:inline-flex !important; align-items:center; gap:.4rem; margin:0 !important; font-weight:600; border:1px solid var(--line); background:var(--card); padding:.45rem .75rem; border-radius:999px; cursor:pointer; }
+.mlt-chip input { width:1.05rem; height:1.05rem; margin:0; flex:0 0 auto; accent-color:var(--ember); }
+.mlt-chip:has(input:checked) { border-color:var(--ember); }
+.mlt-form .hint, .mlt-group .hint { color:var(--muted); font-size:.92rem; margin:.25rem 0 0; }
+.mlt-actions { margin-top:1.2rem; }
+.mlt-list { margin:1rem 0; max-width:40rem; padding-left:1.6rem; }
+.mlt-list li { border-bottom:1px solid var(--line); padding:.5rem 0; font-size:1.08rem; overflow-wrap:anywhere; }
+.mlt-status { min-height:1.5em; color:var(--muted); overflow-wrap:anywhere; }
+.mlt-group { background:var(--card); border:1px solid var(--line); padding:1.1rem 1.4rem; margin:2rem 0; max-width:40rem; }
+.mlt-group h2 { margin-top:0; }
+.mlt-error { color:#8a2e10; font-weight:600; overflow-wrap:anywhere; }
+.mlt-cta { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--ember); padding:1.25rem 1.5rem; margin:2rem 0; max-width:40rem; }
+.mlt-cta h2 { margin-top:0; }
+.mlt-cta p { margin:.4rem 0 0; }
+.mlt-form button:focus-visible, .mlt-form select:focus-visible, .mlt-chip input:focus-visible, .mlt-group textarea:focus-visible, .mlt-group button:focus-visible, #mlt-share:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+[hidden] { display:none !important; }
+.more-tools { padding:0; margin:2.4rem 0 0; }
+.mlt-current { font-family:var(--serif); font-size:1.2rem; margin:1rem 0 .4rem; overflow-wrap:anywhere; }
+.mlt-picked { font-family:var(--serif); font-size:1.6rem; color:var(--ember); min-height:1.5em; margin:.4rem 0; overflow-wrap:anywhere; }

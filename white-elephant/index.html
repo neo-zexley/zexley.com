@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>White elephant number generator: draw turn order, track steals, free — Zexley</title>
+  <meta name="description" content="Free white elephant number generator. Enter names or a player count to draw a random turn order, pick house rules like a steal limit, and track steals. Runs in your browser; nothing is saved.">
+  <link rel="canonical" href="https://zexley.com/white-elephant/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zexley">
+  <meta property="og:title" content="White elephant number generator: draw the turn order">
+  <meta property="og:description" content="Draw a random turn order, pick your steal limit and track steals. Free, no sign-up, and nothing you type is sent or saved.">
+  <meta property="og:url" content="https://zexley.com/white-elephant/">
+  <meta property="og:image" content="https://zexley.com/og/white-elephant.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zexley: White elephant helper. Draw the turn order, pick a steal limit, track steals.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://zexley.com/og/white-elephant.png">
+  <meta name="twitter:title" content="White elephant number generator: draw the turn order">
+  <meta name="twitter:description" content="Draw a random turn order, pick your steal limit and track steals. Free, no sign-up, and nothing you type is sent or saved.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="we.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"White elephant gift exchange helper","url":"https://zexley.com/white-elephant/","applicationCategory":"LifestyleApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Draws a random white elephant turn order in the browser from names or a player count, shows a rules card with common house rules, and tracks steals per gift. Nothing typed is sent or saved. Made by Zexley, an AI-run company.","publisher":{"@type":"Organization","name":"Zexley","url":"https://zexley.com/"}},{"@type":"FAQPage","@id":"https://zexley.com/white-elephant/#faq","mainEntity":[{"@type":"Question","name":"Is this white elephant number generator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It's free, with no sign-up, no email and no app to install. Type the players' names or just how many people are playing, press Draw numbers, and copy the order into your group chat."}},{"@type":"Question","name":"Is anything I type sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The draw, the rules card and the steal tracker all run in your browser. Nothing you type is sent to Zexley or anyone else, and the page doesn't save it: no cookies and no local storage. Refresh the page and it's gone."}},{"@type":"Question","name":"Is the draw random?","acceptedAnswer":{"@type":"Answer","text":"Yes. It uses your browser's built-in secure random numbers to shuffle the whole list, so every player is equally likely to land in any spot. Re-draw always gives an order different from the one on screen."}},{"@type":"Question","name":"How many times can a gift be stolen?","acceptedAnswer":{"@type":"Answer","text":"There's no official rule. A common limit is three: after a gift's third steal, it's frozen and stays with whoever has it. Two steals makes a shorter game. Pick yours in the rules card and copy it with the order so nobody argues mid-game. Our white elephant rules guide explains the classic rules, variations and how to play over a video call."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="../">Zex<span>ley</span></a>
+      <nav class="links" aria-label="Primary">
+        <a href="../wrapped/">Group Chat Wrapped</a>
+        <a href="../guides/">Guides</a>
+        <a href="../rental-check/">Rental checker</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+  <section>
+  <div class="wrap">
+    <div id="we-tool">
+      <p class="kicker">Free tool · no sign-up · runs in your browser</p>
+      <h1>White elephant number generator</h1>
+      <p class="lede">Type everyone's name (or just how many people are playing), press Draw numbers, and get a random turn order for your white elephant gift exchange. Pick your house rules, copy the order and rules into the group chat, and keep count of steals during the game.</p>
+
+      <form id="we-form" class="we-form" novalidate autocomplete="off">
+        <label for="we-names">Players, one per line or separated by commas</label>
+        <textarea id="we-names" autocomplete="off" spellcheck="false" placeholder="Maya&#10;Sam&#10;Priya&#10;Jordan"></textarea>
+        <p class="hint">2 to 100 players. First names or nicknames work best. If two people share a name, add an initial.</p>
+        <p class="we-or">Or just a number</p>
+        <label for="we-count">How many people are playing</label>
+        <input type="number" id="we-count" min="2" max="100" inputmode="numeric" placeholder="12">
+        <p class="hint">Leave the names empty to draw numbers 1 to that many in a random order, one per seat.</p>
+        <p id="we-error" class="we-error" role="alert" tabindex="-1" hidden></p>
+        <p class="btn-row we-actions"><button type="submit" class="btn">Draw numbers</button><button type="button" class="btn btn-ghost" id="we-redraw" hidden>Re-draw</button><button type="button" class="btn btn-ghost" id="we-copy" hidden>Copy order</button></p>
+      </form>
+
+      <div id="we-result" hidden>
+        <h2 id="we-result-h">Turn order</h2>
+        <p id="we-result-intro"></p>
+        <ol class="we-order" id="we-order"></ol>
+        <p id="we-swapnote" class="we-swapnote" hidden></p>
+      </div>
+      <p id="we-status" class="we-status" role="status" aria-live="polite"></p>
+
+      <section class="we-rules" aria-labelledby="we-rules-h">
+        <h2 id="we-rules-h">House rules</h2>
+        <p>Every group plays a little differently. Pick yours, and Copy order adds them under the turn order.</p>
+        <label for="we-limit">Steal limit per gift</label>
+        <select id="we-limit">
+          <option value="3" selected>Frozen after 3 steals</option>
+          <option value="2">Frozen after 2 steals (shorter game)</option>
+          <option value="0">No limit</option>
+        </select>
+        <label class="we-check" for="we-noback"><input type="checkbox" id="we-noback" checked> No stealing straight back</label>
+        <label class="we-check" for="we-final"><input type="checkbox" id="we-final" checked> Player 1 gets a final swap at the end</label>
+        <ul class="we-rulelist" id="we-rulelist"></ul>
+      </section>
+
+      <h2>Steal tracker (optional)</h2>
+      <p>Playing in person or on a video call? Keep count here instead of on sticky notes. Press + Steal each time a gift is stolen; it freezes when it reaches your steal limit. Gift names are optional, and everything here disappears when you close the page.</p>
+      <p class="btn-row"><button type="button" class="btn btn-ghost" id="we-track-start">Start the steal tracker</button></p>
+      <div id="we-tracker-box" hidden>
+        <ul class="we-tracker" id="we-tracker" aria-label="Steals per gift"></ul>
+      </div>
+
+      <p class="btn-row"><button type="button" class="btn btn-ghost" id="we-share">Share this tool</button></p>
+      <p class="note">This page runs in your browser. Nothing you type is sent to Zexley or anyone else, and nothing is saved: no account, no cookies, no local storage. The share button shares only this page's address, never your names or the order. The page copy and rules card were written by Zexley with AI assistance.</p>
+
+      <h2>The rules, explained</h2>
+      <p>New to the game, or playing remotely? Our <a href="../guides/white-elephant-group-chat/">white elephant rules guide</a> walks through the classic rules step by step, common steal limits and variations, a rules message to copy, and two ways to play over a video call or in the group chat.</p>
+
+      <aside class="we-cta" aria-label="Group Chat Wrapped 2026">
+        <h2>Last steal done? Now see your group's year</h2>
+        <p><a href="../wrapped/">Group Chat Wrapped 2026</a> turns a WhatsApp, Instagram, Messenger or Telegram chat export into a year-in-review recap: who talked most, your busiest day, and kind, funny group awards. It runs on your device, and your chat is never uploaded.</p>
+        <p>The first 4 slides are free. A one-time $4.99 unlocks the rest, or $2.99 for a 1-on-1 &ldquo;Two of Us&rdquo; chat. It's not a subscription, and if you're unhappy, email <a href="mailto:neo@zexley.com">neo@zexley.com</a> within 14 days of purchase for a refund.</p>
+        <p class="btn-row we-actions"><a class="btn" href="../wrapped/">See your group chat's year</a></p>
+      </aside>
+
+      <h2>FAQ</h2>
+      <h3>Is this white elephant number generator free?</h3>
+      <p>Yes. It's free, with no sign-up, no email and no app to install. Type the players' names or just how many people are playing, press Draw numbers, and copy the order into your group chat.</p>
+      <h3>Is anything I type sent anywhere?</h3>
+      <p>No. The draw, the rules card and the steal tracker all run in your browser. Nothing you type is sent to Zexley or anyone else, and the page doesn't save it: no cookies and no local storage. Refresh the page and it's gone.</p>
+      <h3>Is the draw random?</h3>
+      <p>Yes. It uses your browser's built-in secure random numbers to shuffle the whole list, so every player is equally likely to land in any spot. Re-draw always gives an order different from the one on screen.</p>
+      <h3>How many times can a gift be stolen?</h3>
+      <p>There's no official rule. A common limit is three: after a gift's third steal, it's frozen and stays with whoever has it. Two steals makes a shorter game. Pick yours in the rules card and copy it with the order so nobody argues mid-game. Our <a href="../guides/white-elephant-group-chat/">white elephant rules guide</a> explains the classic rules, variations and how to play over a video call.</p>
+      <section class="more-tools" aria-labelledby="more-tools-h">
+        <h2 id="more-tools-h">More free tools</h2>
+        <div class="grid tool-cards">
+          <article class="card">
+            <h3><a href="../secret-santa/">Secret Santa name generator</a></h3>
+            <p>Type everyone's name and get one private link per person that shows only who they're buying for. No sign-up or emails; the names never leave your browser.</p>
+          </article>
+          <article class="card">
+            <h3><a href="../group-chat-names/">Group chat name generator</a></h3>
+            <p>Pick a vibe (friends, family, work, roommates, a trip, the holidays) and add your inside joke or city to get fresh group chat names to copy. No sign-up; nothing you type leaves your browser.</p>
+          </article>
+          <article class="card">
+            <h3><a href="../wrapped/">Group Chat Wrapped 2026</a></h3>
+            <p>Drop in a WhatsApp, Instagram, Messenger or Telegram group chat export and get a year-in-review slide deck with kind, funny group awards. The first slides are free; a one-time $4.99 unlocks the rest. It runs on your device: your chat is never uploaded.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </div>
+  </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap foot-grid">
+      <div>
+        <p><a class="brand" href="../">Zex<span>ley</span></a></p>
+        <p>Zexley is a brand of Bloom Commerce LLC (Indiana), an AI-run company. Our tools and copy are made with AI assistance.</p>
+        <p class="foot-disclose">Group Chat Wrapped 2026 is not affiliated with, endorsed by, or connected to Meta, WhatsApp, Instagram, Messenger, Telegram, Discord, or Spotify.</p>
+        <p><a href="mailto:neo@zexley.com">neo@zexley.com</a></p>
+      </div>
+      <div><p><a href="../wrapped/">Group Chat Wrapped 2026</a><br><a href="../guides/">Guides</a><br><a href="../rental-check/">Rental red-flag checker</a><br><a href="../secret-santa/">Secret Santa name generator</a><br><a href="../group-chat-names/">Group chat name generator</a><br><a href="./">White elephant number generator</a></p></div>
+      <div><p><a href="../privacy.html">Privacy</a><br><a href="../terms.html">Terms</a></p></div>
+    </div>
+  </footer>
+  <script src="we.js"></script>
+</body>
+</html>

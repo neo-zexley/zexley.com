@@ -12,3 +12,4 @@
 .ss-name { font-family:var(--serif); font-size:2.4rem; line-height:1.15; margin:.4rem 0; overflow-wrap:anywhere; }
 .ss-form button:focus-visible, .ss-links button:focus-visible, .ss-card button:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
 [hidden] { display:none !important; }
+.more-tools { padding:0; margin:2.4rem 0 0; }

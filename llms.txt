@@ -12,6 +12,8 @@ Zexley does not see what you type into its tools. There are no accounts, no anal
 
 - [Group chat name generator](https://zexley.com/group-chat-names/): Free. Generates group chat name ideas for friends, family, coworkers, roommates, couples, trips, sports leagues, Christmas and New Year, and can work up to 3 of your own words (an inside joke, a city, the group's name) into them. Runs in the browser; nothing you type is sent to Zexley or saved. The name lists were written with AI assistance.
 
+- [White elephant number generator](https://zexley.com/white-elephant/): Free. Draws a random white elephant (Yankee swap) turn order from players' names or just a player count, shows a rules card with common house rules (steal limit of 2 or 3, no stealing straight back, a final swap for player 1) to copy with the order, and has an optional per-gift steal tracker. Runs in the browser; nothing you type is sent to Zexley or saved. The page copy and rules card were written with AI assistance.
+
 - [Rental listing red-flag checker](https://zexley.com/rental-check/): A free in-browser checklist for a rental listing (price, payment method, pressure, copied photos), plus how to look up the owner in county records. It is a checklist, not an investigation or a verdict, and not legal advice.
 
 - [48-Hour HVAC Visibility Pack](https://zexley.com/hvac/): A $499 paid pack of paste-ready Google Business Profile and website copy for independent US HVAC shops. Delivery is AI-assisted, with no separate human review. A clearly labeled sample for a fictional shop is at https://zexley.com/sample.html (that page is marked noindex).

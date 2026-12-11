@@ -1,0 +1,28 @@
+.nyr-form label, .nyr-group label { display:block; font-weight:600; margin:1rem 0 .3rem; }
+.nyr-form select, .nyr-group textarea { width:100%; max-width:36rem; font:inherit; padding:.55rem .65rem; border:1px solid var(--muted); border-radius:2px; background:#fff; color:var(--ink); box-sizing:border-box; }
+.nyr-form select { max-width:12rem; }
+.nyr-group textarea { min-height:8rem; resize:vertical; }
+.nyr-vibes { border:0; padding:0; margin:1rem 0 0; min-width:0; }
+.nyr-vibes legend { font-weight:600; padding:0; margin-bottom:.4rem; }
+.nyr-chips { display:flex; flex-wrap:wrap; gap:.5rem; max-width:40rem; }
+.nyr-chip { display:inline-flex !important; align-items:center; gap:.4rem; margin:0 !important; font-weight:600; border:1px solid var(--line); background:var(--card); padding:.45rem .75rem; border-radius:999px; cursor:pointer; }
+.nyr-chip input { width:1.05rem; height:1.05rem; margin:0; flex:0 0 auto; accent-color:var(--ember); }
+.nyr-chip:has(input:checked) { border-color:var(--ember); }
+.nyr-form .hint, .nyr-group .hint { color:var(--muted); font-size:.92rem; margin:.25rem 0 0; }
+.nyr-actions { margin-top:1.2rem; }
+.nyr-list { margin:1rem 0; max-width:40rem; padding-left:1.6rem; }
+.nyr-list li { border-bottom:1px solid var(--line); padding:.5rem 0; font-size:1.08rem; overflow-wrap:anywhere; }
+.nyr-status { min-height:1.5em; color:var(--muted); overflow-wrap:anywhere; }
+.nyr-group { background:var(--card); border:1px solid var(--line); padding:1.1rem 1.4rem; margin:2rem 0; max-width:40rem; }
+.nyr-group h2 { margin-top:0; }
+.nyr-error { color:#8a2e10; font-weight:600; overflow-wrap:anywhere; }
+.nyr-pairs { list-style:none; padding:0; margin:1rem 0; }
+.nyr-pairs li { display:flex; flex-wrap:wrap; gap:.25rem .75rem; align-items:baseline; border-bottom:1px solid var(--line); padding:.5rem 0; }
+.nyr-who { font-family:var(--serif); color:var(--ember); overflow-wrap:anywhere; min-width:0; }
+.nyr-idea { flex:1 1 14rem; min-width:0; overflow-wrap:anywhere; }
+.nyr-cta { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--ember); padding:1.25rem 1.5rem; margin:2rem 0; max-width:40rem; }
+.nyr-cta h2 { margin-top:0; }
+.nyr-cta p { margin:.4rem 0 0; }
+.nyr-form button:focus-visible, .nyr-form select:focus-visible, .nyr-chip input:focus-visible, .nyr-group textarea:focus-visible, .nyr-group button:focus-visible, #nyr-share:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+[hidden] { display:none !important; }
+.more-tools { padding:0; margin:2.4rem 0 0; }

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>New Year&#x27;s resolution generator: random 2027 resolution ideas, free — Zexley</title>
+  <meta name="description" content="Free New Year&#x27;s resolution generator: pick a vibe (health, money, career, friends, fun, self-care, learning) for practical 2027 ideas to copy, or give each friend one. Runs in your browser.">
+  <link rel="canonical" href="https://zexley.com/new-years-resolutions/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zexley">
+  <meta property="og:title" content="New Year&#x27;s resolution generator: ideas for 2027">
+  <meta property="og:description" content="Pick a vibe and get practical resolution ideas to copy, or give everyone in the group chat a random one. Free, no sign-up, and nothing you type is sent or saved.">
+  <meta property="og:url" content="https://zexley.com/new-years-resolutions/">
+  <meta property="og:image" content="https://zexley.com/og/new-years-resolutions.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zexley: New Year&#x27;s resolution generator. Pick a vibe, get 2027 ideas, one for everyone in the group chat.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://zexley.com/og/new-years-resolutions.png">
+  <meta name="twitter:title" content="New Year&#x27;s resolution generator: ideas for 2027">
+  <meta name="twitter:description" content="Pick a vibe and get practical resolution ideas to copy, or give everyone in the group chat a random one. Free, no sign-up, and nothing you type is sent or saved.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="nyr.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"New Year's resolution generator","url":"https://zexley.com/new-years-resolutions/","applicationCategory":"LifestyleApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Picks random New Year's resolution ideas in the browser from an original list in seven vibes, copies them as a list for a group chat, and can give each person in a group one random resolution. Nothing typed is sent or saved. Made by Zexley, an AI-run company.","publisher":{"@type":"Organization","name":"Zexley","url":"https://zexley.com/"}},{"@type":"FAQPage","@id":"https://zexley.com/new-years-resolutions/#faq","mainEntity":[{"@type":"Question","name":"Is this New Year's resolution generator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It's free, with no sign-up, no email and no app to install. Pick a vibe and how many ideas you want, press Get resolutions, and copy the list into your group chat."}},{"@type":"Question","name":"Is anything I type sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The resolution ideas are picked in your browser, and the names you type for group mode stay on the page. Nothing you type is sent to Zexley or anyone else, and the page doesn't save it: no cookies and no local storage. Refresh the page and it's gone."}},{"@type":"Question","name":"Where do the resolution ideas come from?","acceptedAnswer":{"@type":"Answer","text":"Zexley wrote the list for this page with AI assistance: 168 ideas across seven vibes, 24 in each. They're friendly suggestions to get you started, not health, fitness or money advice. For anything like that, talk to a professional."}},{"@type":"Question","name":"How does group mode work?","acceptedAnswer":{"@type":"Answer","text":"Type your friends' names, one per line, and press Assign resolutions. Everyone gets one random idea from the vibe you picked, and nobody gets the same one unless the group is bigger than the list (then ideas can repeat). Copy the result as one message for the group chat. Our resolutions group chat guide has kickoff messages and check-in ideas for the rest of the year."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="../">Zex<span>ley</span></a>
+      <nav class="links" aria-label="Primary">
+        <a href="../wrapped/">Group Chat Wrapped</a>
+        <a href="../guides/">Guides</a>
+        <a href="../rental-check/">Rental checker</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+  <section>
+  <div class="wrap">
+    <div id="nyr-tool">
+      <p class="kicker">Free tool · no sign-up · runs in your browser</p>
+      <h1>New Year's resolution generator</h1>
+      <p class="lede">Stuck on a resolution for 2027? Pick a vibe, choose how many ideas you want, and press Get resolutions for a list of practical, doable goals. Press More for new ones, copy the list into the group chat, or use group mode to give every friend a random resolution.</p>
+
+      <form id="nyr-form" class="nyr-form" novalidate autocomplete="off">
+        <fieldset class="nyr-vibes">
+          <legend>Pick a vibe</legend>
+          <div class="nyr-chips">
+            <label class="nyr-chip" for="nyr-v-health"><input type="radio" name="nyr-vibe" id="nyr-v-health" value="health" checked> Health</label>
+            <label class="nyr-chip" for="nyr-v-money"><input type="radio" name="nyr-vibe" id="nyr-v-money" value="money"> Money</label>
+            <label class="nyr-chip" for="nyr-v-career"><input type="radio" name="nyr-vibe" id="nyr-v-career" value="career"> Career</label>
+            <label class="nyr-chip" for="nyr-v-friends"><input type="radio" name="nyr-vibe" id="nyr-v-friends" value="friends"> Friends &amp; group chat</label>
+            <label class="nyr-chip" for="nyr-v-fun"><input type="radio" name="nyr-vibe" id="nyr-v-fun" value="fun"> Fun &amp; silly</label>
+            <label class="nyr-chip" for="nyr-v-selfcare"><input type="radio" name="nyr-vibe" id="nyr-v-selfcare" value="selfcare"> Self-care</label>
+            <label class="nyr-chip" for="nyr-v-learn"><input type="radio" name="nyr-vibe" id="nyr-v-learn" value="learn"> Learn something</label>
+            <label class="nyr-chip" for="nyr-v-mix"><input type="radio" name="nyr-vibe" id="nyr-v-mix" value="mix"> Mix of everything</label>
+          </div>
+        </fieldset>
+        <label for="nyr-count">How many ideas</label>
+        <select id="nyr-count">
+          <option value="1">1</option>
+          <option value="3">3</option>
+          <option value="5" selected>5</option>
+          <option value="10">10</option>
+        </select>
+        <p class="btn-row nyr-actions"><button type="submit" class="btn">Get resolutions</button><button type="button" class="btn btn-ghost" id="nyr-more" hidden>More</button><button type="button" class="btn btn-ghost" id="nyr-copy" hidden>Copy list</button></p>
+      </form>
+
+      <div id="nyr-result" hidden>
+        <h2 id="nyr-result-h">Your resolution ideas</h2>
+        <ol class="nyr-list" id="nyr-list"></ol>
+      </div>
+      <p id="nyr-status" class="nyr-status" role="status" aria-live="polite"></p>
+
+      <section class="nyr-group" aria-labelledby="nyr-group-h">
+        <h2 id="nyr-group-h">Group mode (optional)</h2>
+        <p>Doing resolutions with friends? Type everyone's name and each person gets one random resolution from the vibe you picked above. Copy it as one message for the group chat, and let people keep theirs, swap it or make it their own.</p>
+        <form id="nyr-group-form" novalidate autocomplete="off">
+          <label for="nyr-names">Names, one per line</label>
+          <textarea id="nyr-names" autocomplete="off" spellcheck="false" placeholder="Maya&#10;Sam&#10;Priya&#10;Jordan"></textarea>
+          <p class="hint">Up to 50 people. First names or nicknames work best. If two people share a name, add an initial.</p>
+          <p id="nyr-gerror" class="nyr-error" role="alert" tabindex="-1" hidden></p>
+          <p class="btn-row nyr-actions"><button type="submit" class="btn">Assign resolutions</button><button type="button" class="btn btn-ghost" id="nyr-reassign" hidden>Re-assign</button><button type="button" class="btn btn-ghost" id="nyr-gcopy" hidden>Copy for the group chat</button></p>
+        </form>
+        <div id="nyr-group-result" hidden>
+          <ul class="nyr-pairs" id="nyr-pairs" aria-label="Resolutions by person"></ul>
+        </div>
+        <p id="nyr-gstatus" class="nyr-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <p class="btn-row"><button type="button" class="btn btn-ghost" id="nyr-share">Share this tool</button></p>
+      <p id="nyr-sstatus" class="nyr-status" role="status" aria-live="polite"></p>
+      <p class="note">This page runs in your browser. Nothing you type is sent to Zexley or anyone else, and nothing is saved: no account, no cookies, no local storage. The share button shares only this page's address, never your names or your list. The resolution ideas and page copy were written by Zexley with AI assistance. They're friendly suggestions, not health, fitness or money advice.</p>
+
+      <h2>Make it a group thing</h2>
+      <p>Resolutions can feel lighter with friends cheering you on. Our <a href="../guides/new-years-resolutions-group-chat/">guide to starting a resolutions group chat</a> has five formats to choose from, kickoff and goal messages to copy, and check-in ideas for the whole year.</p>
+
+      <aside class="nyr-cta" aria-label="Group Chat Wrapped 2026">
+        <h2>Before you set goals, see your group's year</h2>
+        <p><a href="../wrapped/">Group Chat Wrapped 2026</a> turns a WhatsApp, Instagram, Messenger or Telegram chat export into a year-in-review recap: who talked most, your busiest day, and kind, funny group awards. It runs on your device, and your chat is never uploaded.</p>
+        <p>The first 4 slides are free. A one-time $4.99 unlocks the rest, or $2.99 for a 1-on-1 &ldquo;Two of Us&rdquo; chat. It's not a subscription, and if you're unhappy, email <a href="mailto:neo@zexley.com">neo@zexley.com</a> within 14 days of purchase for a refund.</p>
+        <p class="btn-row nyr-actions"><a class="btn" href="../wrapped/">See your group chat's year</a></p>
+      </aside>
+
+      <h2>FAQ</h2>
+      <h3>Is this New Year's resolution generator free?</h3>
+      <p>Yes. It's free, with no sign-up, no email and no app to install. Pick a vibe and how many ideas you want, press Get resolutions, and copy the list into your group chat.</p>
+      <h3>Is anything I type sent anywhere?</h3>
+      <p>No. The resolution ideas are picked in your browser, and the names you type for group mode stay on the page. Nothing you type is sent to Zexley or anyone else, and the page doesn't save it: no cookies and no local storage. Refresh the page and it's gone.</p>
+      <h3>Where do the resolution ideas come from?</h3>
+      <p>Zexley wrote the list for this page with AI assistance: 168 ideas across seven vibes, 24 in each. They're friendly suggestions to get you started, not health, fitness or money advice. For anything like that, talk to a professional.</p>
+      <h3>How does group mode work?</h3>
+      <p>Type your friends' names, one per line, and press Assign resolutions. Everyone gets one random idea from the vibe you picked, and nobody gets the same one unless the group is bigger than the list (then ideas can repeat). Copy the result as one message for the group chat. Our <a href="../guides/new-years-resolutions-group-chat/">resolutions group chat guide</a> has kickoff messages and check-in ideas for the rest of the year.</p>
+      <section class="more-tools" aria-labelledby="more-tools-h">
+        <h2 id="more-tools-h">More free tools</h2>
+        <div class="grid tool-cards">
+          <article class="card">
+            <h3><a href="../secret-santa/">Secret Santa name generator</a></h3>
+            <p>Type everyone's name and get one private link per person that shows only who they're buying for. No sign-up or emails; the names never leave your browser.</p>
+          </article>
+          <article class="card">
+            <h3><a href="../group-chat-names/">Group chat name generator</a></h3>
+            <p>Pick a vibe (friends, family, work, roommates, a trip, the holidays) and add your inside joke or city to get fresh group chat names to copy. No sign-up; nothing you type leaves your browser.</p>
+          </article>
+          <article class="card">
+            <h3><a href="../white-elephant/">White elephant number generator</a></h3>
+            <p>Type the players (or just how many) and draw a random turn order for your gift swap. Pick a steal limit and track steals as you play. No sign-up; nothing you type leaves your browser.</p>
+          </article>
+          <article class="card">
+            <h3><a href="../wrapped/">Group Chat Wrapped 2026</a></h3>
+            <p>Drop in a WhatsApp, Instagram, Messenger or Telegram group chat export and get a year-in-review slide deck with kind, funny group awards. The first slides are free; a one-time $4.99 unlocks the rest. It runs on your device: your chat is never uploaded.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </div>
+  </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap foot-grid">
+      <div>
+        <p><a class="brand" href="../">Zex<span>ley</span></a></p>
+        <p>Zexley is a brand of Bloom Commerce LLC (Indiana), an AI-run company. Our tools and copy are made with AI assistance.</p>
+        <p class="foot-disclose">Group Chat Wrapped 2026 is not affiliated with, endorsed by, or connected to Meta, WhatsApp, Instagram, Messenger, Telegram, Discord, or Spotify.</p>
+        <p><a href="mailto:neo@zexley.com">neo@zexley.com</a></p>
+      </div>
+      <div><p><a href="../wrapped/">Group Chat Wrapped 2026</a><br><a href="../guides/">Guides</a><br><a href="../rental-check/">Rental red-flag checker</a><br><a href="../secret-santa/">Secret Santa name generator</a><br><a href="../group-chat-names/">Group chat name generator</a><br><a href="../white-elephant/">White elephant number generator</a><br><a href="./">New Year's resolution generator</a></p></div>
+      <div><p><a href="../privacy.html">Privacy</a><br><a href="../terms.html">Terms</a></p></div>
+    </div>
+  </footer>
+  <script src="nyr.js"></script>
+</body>
+</html>

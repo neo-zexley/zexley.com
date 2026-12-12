@@ -1,0 +1,23 @@
+.ctq-form label { display:block; font-weight:600; margin:1rem 0 .3rem; }
+.ctq-form select { width:100%; max-width:12rem; font:inherit; padding:.55rem .65rem; border:1px solid var(--muted); border-radius:2px; background:#fff; color:var(--ink); box-sizing:border-box; }
+.ctq-cats { border:0; padding:0; margin:1rem 0 0; min-width:0; }
+.ctq-cats legend { font-weight:600; padding:0; margin-bottom:.4rem; }
+.ctq-chips { display:flex; flex-wrap:wrap; gap:.5rem; max-width:40rem; }
+.ctq-chip { display:inline-flex !important; align-items:center; gap:.4rem; margin:0 !important; font-weight:600; border:1px solid var(--line); background:var(--card); padding:.45rem .75rem; border-radius:999px; cursor:pointer; }
+.ctq-chip input { width:1.05rem; height:1.05rem; margin:0; flex:0 0 auto; accent-color:var(--ember); }
+.ctq-chip:has(input:checked) { border-color:var(--ember); }
+.ctq-actions { margin-top:1.2rem; }
+.ctq-list { margin:1rem 0; max-width:40rem; padding-left:0; list-style:none; counter-reset:ctq; }
+.ctq-item { counter-increment:ctq; border-bottom:1px solid var(--line); padding:.7rem 0; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .8rem; }
+.ctq-q::before { content:counter(ctq) "."; color:var(--muted); margin-right:.5rem; }
+.ctq-q { font-family:var(--serif); font-size:1.12rem; font-weight:600; line-height:1.35; flex:1 1 100%; overflow-wrap:anywhere; }
+.ctq-hint { color:var(--muted); font-size:.92rem; }
+.ctq-reveal { padding:.3rem .75rem !important; font-size:.92rem !important; }
+.ctq-answer { flex:1 1 100%; font-family:var(--serif); font-size:1.1rem; color:var(--ember); font-weight:600; overflow-wrap:anywhere; }
+.ctq-status { min-height:1.5em; color:var(--muted); overflow-wrap:anywhere; }
+.ctq-cta { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--ember); padding:1.25rem 1.5rem; margin:2rem 0; max-width:40rem; }
+.ctq-cta h2 { margin-top:0; }
+.ctq-cta p { margin:.4rem 0 0; }
+.ctq-form button:focus-visible, .ctq-form select:focus-visible, .ctq-chip input:focus-visible, .ctq-reveal:focus-visible, #ctq-result button:focus-visible, #ctq-share:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+[hidden] { display:none !important; }
+.more-tools { padding:0; margin:2.4rem 0 0; }

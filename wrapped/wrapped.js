@@ -19,7 +19,7 @@
   // PAYMENT_LINK: put the Stripe Payment Link ($4.99 one-time) here ONLY after Chris
   // approves launch and creates it. While it is the placeholder, the unlock button
   // just shows "Payment not connected in this prototype".
-  var PAYMENT_LINK = 'https://buy.stripe.com/00w28r5CjdzT3V88t0gbm02';
+  var PAYMENT_LINK = 'https://buy.stripe.com/dRm6oHe8PfI19fsdNkgbm04';
   // PROTOTYPE_PREVIEW: lets a reviewer see the locked slides. MUST be false at launch.
   var PROTOTYPE_PREVIEW = false;
   var PRICE = '$4.99';
@@ -27,7 +27,7 @@
   // PAIR_PAYMENT_LINK: the $2.99 Stripe Payment Link. Its after-payment redirect must be
   //   https://zexley.com/wrapped/?unlocked=1&plan=pair
   // While it is a placeholder, the 1-on-1 unlock button shows "Payment not connected".
-  var PAIR_PAYMENT_LINK = 'https://buy.stripe.com/4gM7sL0hZdzTfDQ38Ggbm03';
+  var PAIR_PAYMENT_LINK = 'https://buy.stripe.com/fZu9AT4yf0N70IW4cKgbm05';
   var PAIR_PRICE = '$2.99';
   var PAIR_BRAND = 'Two of Us Wrapped 2026';
   var FREE_SLIDES = 4;

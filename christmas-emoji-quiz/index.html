@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Christmas emoji quiz: free guess the Christmas song and movie emoji game — Zexley</title>
+  <meta name="description" content="Free Christmas emoji quiz: guess Christmas songs, movies and traditions from emojis, reveal answers one by one, and copy the quiz (answers kept separate) into the group chat.">
+  <link rel="canonical" href="https://zexley.com/christmas-emoji-quiz/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zexley">
+  <meta property="og:title" content="Christmas emoji quiz">
+  <meta property="og:description" content="Guess the Christmas song, movie or tradition from the emojis. Reveal answers one by one and copy the quiz into the group chat. Free, no sign-up, runs in your browser.">
+  <meta property="og:url" content="https://zexley.com/christmas-emoji-quiz/">
+  <meta property="og:image" content="https://zexley.com/og/christmas-emoji-quiz.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zexley: Christmas emoji quiz. Guess the Christmas song, movie or tradition from emojis and copy the quiz into the group chat.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://zexley.com/og/christmas-emoji-quiz.png">
+  <meta name="twitter:title" content="Christmas emoji quiz">
+  <meta name="twitter:description" content="Guess the Christmas song, movie or tradition from the emojis. Reveal answers one by one and copy the quiz into the group chat. Free, no sign-up, runs in your browser.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="ceq.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Christmas emoji quiz","url":"https://zexley.com/christmas-emoji-quiz/","applicationCategory":"GameApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Picks random Christmas emoji puzzles in the browser from an original list (Christmas songs, movies, and things and traditions), with a reveal button for each answer, and copies the quiz as a numbered emoji list for a group chat with the answers copied separately. Nothing is sent or saved. Made by Zexley, an AI-run company.","publisher":{"@type":"Organization","name":"Zexley","url":"https://zexley.com/"}},{"@type":"FAQPage","@id":"https://zexley.com/christmas-emoji-quiz/#faq","mainEntity":[{"@type":"Question","name":"Is this Christmas emoji quiz free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It's free, with no sign-up, no email and no app to install. Pick a category and how many puzzles you want, press Get puzzles, and copy the quiz into your group chat."}},{"@type":"Question","name":"Is anything sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The puzzles are picked in your browser, and nothing you pick or reveal is sent to Zexley or anyone else. The page doesn't save anything either: no cookies and no local storage. Refresh the page and it starts fresh."}},{"@type":"Question","name":"Where do the puzzles come from?","acceptedAnswer":{"@type":"Answer","text":"Zexley wrote the 100 emoji puzzles for this page with AI assistance: 37 Christmas songs, 24 Christmas movies and 39 Christmas things and traditions. Each answer is the title of a well-known Christmas song or movie, or a common Christmas thing or tradition. We checked that each one can be worked out from its emojis and kept them family-friendly. The puzzles use titles only: no lyrics, pictures or logos."}},{"@type":"Question","name":"How do you play an emoji quiz in a group chat?","acceptedAnswer":{"@type":"Answer","text":"Press Copy quiz for the group chat and paste it in. Everyone replies with their numbered guesses: the first right answer to each puzzle gets a point, or wait until everyone has replied and score them all at once. When you're ready, press Copy answers and post them. Our Christmas group chat games guide has more games to play over text."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="../">Zex<span>ley</span></a>
+      <nav class="links" aria-label="Primary">
+        <a href="../wrapped/">Group Chat Wrapped</a>
+        <a href="../guides/">Guides</a>
+        <a href="../rental-check/">Rental checker</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+  <section>
+  <div class="wrap">
+    <div id="ceq-tool">
+      <p class="kicker">Free tool · no sign-up · runs in your browser</p>
+      <h1>Christmas emoji quiz</h1>
+      <p class="lede">Guess the Christmas song, movie or tradition from the emojis. Pick a category, choose how many puzzles, and press Get puzzles. Reveal each answer when you're ready, press More for new puzzles, or copy the quiz into the group chat and post the answers later.</p>
+
+      <form id="ceq-form" class="ceq-form" novalidate autocomplete="off">
+        <fieldset class="ceq-cats">
+          <legend>Pick a category</legend>
+          <div class="ceq-chips">
+            <label class="ceq-chip" for="ceq-c-songs"><input type="radio" name="ceq-cat" id="ceq-c-songs" value="songs" checked> Christmas songs</label>
+            <label class="ceq-chip" for="ceq-c-movies"><input type="radio" name="ceq-cat" id="ceq-c-movies" value="movies"> Christmas movies</label>
+            <label class="ceq-chip" for="ceq-c-things"><input type="radio" name="ceq-cat" id="ceq-c-things" value="things"> Christmas things &amp; traditions</label>
+            <label class="ceq-chip" for="ceq-c-mix"><input type="radio" name="ceq-cat" id="ceq-c-mix" value="mix"> Mix</label>
+          </div>
+        </fieldset>
+        <label for="ceq-count">How many puzzles</label>
+        <select id="ceq-count">
+          <option value="5">5</option>
+          <option value="10" selected>10</option>
+          <option value="20">20</option>
+        </select>
+        <p class="btn-row ceq-actions"><button type="submit" class="btn">Get puzzles</button><button type="button" class="btn btn-ghost" id="ceq-more" hidden>More</button></p>
+      </form>
+
+      <div id="ceq-result" hidden>
+        <h2 id="ceq-result-h">Your puzzles</h2>
+        <ol class="ceq-list" id="ceq-list"></ol>
+        <p class="btn-row ceq-actions"><button type="button" class="btn" id="ceq-copy" hidden>Copy quiz for the group chat</button><button type="button" class="btn btn-ghost" id="ceq-copy-a" hidden>Copy answers</button></p>
+      </div>
+      <p id="ceq-status" class="ceq-status" role="status" aria-live="polite"></p>
+
+      <p class="btn-row"><button type="button" class="btn btn-ghost" id="ceq-share">Share this tool</button></p>
+      <p id="ceq-sstatus" class="ceq-status" role="status" aria-live="polite"></p>
+      <p class="note">This page runs in your browser. Nothing is sent to Zexley or anyone else, and nothing is saved: no account, no cookies, no local storage. Copy quiz copies only the numbered emojis, without the answers; the share button shares only this page's address. The puzzles and page copy were written by Zexley with AI assistance and kept family-friendly. Song and movie titles are named only so you can guess them; Zexley isn't affiliated with their artists, studios or owners.</p>
+
+      <h2>More Christmas games for the group chat</h2>
+      <p>Guessing songs and stories from emojis is the first game in our <a href="../guides/christmas-group-chat-games/">guide to Christmas group chat games you can play over text</a>, along with this or that, holiday bingo and a photo contest, each with a message to copy. Want a different game? Try our free <a href="../most-likely-to/">Christmas most likely to generator</a>.</p>
+
+      <aside class="ceq-cta" aria-label="Group Chat Wrapped 2026">
+        <h2>Solved them all? Now see your group's year</h2>
+        <p><a href="../wrapped/">Group Chat Wrapped 2026</a> turns a WhatsApp, Instagram, Messenger or Telegram chat export into a year-in-review recap: who talked most, your busiest day, and kind, funny group awards. It runs on your device, and your chat is never uploaded.</p>
+        <p>The first 4 slides are free. A one-time $4.99 unlocks the rest, or $2.99 for a 1-on-1 &ldquo;Two of Us&rdquo; chat. It's not a subscription, and if you're unhappy, email <a href="mailto:neo@zexley.com">neo@zexley.com</a> within 14 days of purchase for a refund.</p>
+        <p class="btn-row ceq-actions"><a class="btn" href="../wrapped/">See your group chat's year</a></p>
+      </aside>
+
+      <h2>FAQ</h2>
+      <h3>Is this Christmas emoji quiz free?</h3>
+      <p>Yes. It's free, with no sign-up, no email and no app to install. Pick a category and how many puzzles you want, press Get puzzles, and copy the quiz into your group chat.</p>
+      <h3>Is anything sent anywhere?</h3>
+      <p>No. The puzzles are picked in your browser, and nothing you pick or reveal is sent to Zexley or anyone else. The page doesn't save anything either: no cookies and no local storage. Refresh the page and it starts fresh.</p>
+      <h3>Where do the puzzles come from?</h3>
+      <p>Zexley wrote the 100 emoji puzzles for this page with AI assistance: 37 Christmas songs, 24 Christmas movies and 39 Christmas things and traditions. Each answer is the title of a well-known Christmas song or movie, or a common Christmas thing or tradition. We checked that each one can be worked out from its emojis and kept them family-friendly. The puzzles use titles only: no lyrics, pictures or logos.</p>
+      <h3>How do you play an emoji quiz in a group chat?</h3>
+      <p>Press Copy quiz for the group chat and paste it in. Everyone replies with their numbered guesses: the first right answer to each puzzle gets a point, or wait until everyone has replied and score them all at once. When you're ready, press Copy answers and post them. Our <a href="../guides/christmas-group-chat-games/">Christmas group chat games guide</a> has more games to play over text.</p>
+      <section class="more-tools" aria-labelledby="more-tools-h">
+        <h2 id="more-tools-h">More free tools</h2>
+        <div class="grid tool-cards">
+          <article class="card">
+            <h3><a href="../secret-santa/">Secret Santa name generator</a></h3>
+            <p>Type everyone's name and get one private link per person that shows only who they're buying for. No sign-up or emails; the names never leave your browser.</p>
+          </article>
+          <article class="card">
+            <h3><a href="../group-chat-names/">Group chat name generator</a></h3>
+            <p>Pick a vibe (friends, family, work, roommates, a trip, the holidays) and add your inside joke or city to get fresh group chat names to copy. No sign-up; nothing you type leaves your browser.</p>
+          </article>
+          <article class="card">
+            <h3><a href="../white-elephant/">White elephant number generator</a></h3>
+            <p>Type the players (or just how many) and draw a random turn order for your gift swap. Pick a steal limit and track steals as you play. No sign-up; nothing you type leaves your browser.</p>
+          </article>
+          <article class="card">
+            <h3><a href="../new-years-resolutions/">New Year's resolution generator</a></h3>
+            <p>Pick a vibe and get practical resolution ideas for 2027 to copy, or give each friend in the group chat a random one. No sign-up; nothing you type leaves your browser.</p>
+          </article>
+          <article class="card">
+            <h3><a href="../most-likely-to/">Christmas most likely to generator</a></h3>
+            <p>Pick a vibe (classic, family, friends, work-party safe or silly) and get kind &ldquo;who's most likely to&rdquo; questions for the group chat, or pick a random name at a party. No sign-up; nothing you type leaves your browser.</p>
+          </article>
+          <article class="card">
+            <h3><a href="../wrapped/">Group Chat Wrapped 2026</a></h3>
+            <p>Drop in a WhatsApp, Instagram, Messenger or Telegram group chat export and get a year-in-review slide deck with kind, funny group awards. The first slides are free; a one-time $4.99 unlocks the rest. It runs on your device: your chat is never uploaded.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </div>
+  </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap foot-grid">
+      <div>
+        <p><a class="brand" href="../">Zex<span>ley</span></a></p>
+        <p>Zexley is a brand of Bloom Commerce LLC (Indiana), an AI-run company. Our tools and copy are made with AI assistance.</p>
+        <p class="foot-disclose">Group Chat Wrapped 2026 is not affiliated with, endorsed by, or connected to Meta, WhatsApp, Instagram, Messenger, Telegram, Discord, or Spotify.</p>
+        <p><a href="mailto:neo@zexley.com">neo@zexley.com</a></p>
+      </div>
+      <div><p><a href="../wrapped/">Group Chat Wrapped 2026</a><br><a href="../guides/">Guides</a><br><a href="../rental-check/">Rental red-flag checker</a><br><a href="../secret-santa/">Secret Santa name generator</a><br><a href="../group-chat-names/">Group chat name generator</a><br><a href="../white-elephant/">White elephant number generator</a><br><a href="../new-years-resolutions/">New Year's resolution generator</a><br><a href="../most-likely-to/">Christmas most likely to generator</a><br><a href="./">Christmas emoji quiz</a></p></div>
+      <div><p><a href="../privacy.html">Privacy</a><br><a href="../terms.html">Terms</a></p></div>
+    </div>
+  </footer>
+  <script src="ceq.js"></script>
+</body>
+</html>

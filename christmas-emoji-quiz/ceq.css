@@ -1,0 +1,23 @@
+.ceq-form label { display:block; font-weight:600; margin:1rem 0 .3rem; }
+.ceq-form select { width:100%; max-width:12rem; font:inherit; padding:.55rem .65rem; border:1px solid var(--muted); border-radius:2px; background:#fff; color:var(--ink); box-sizing:border-box; }
+.ceq-cats { border:0; padding:0; margin:1rem 0 0; min-width:0; }
+.ceq-cats legend { font-weight:600; padding:0; margin-bottom:.4rem; }
+.ceq-chips { display:flex; flex-wrap:wrap; gap:.5rem; max-width:40rem; }
+.ceq-chip { display:inline-flex !important; align-items:center; gap:.4rem; margin:0 !important; font-weight:600; border:1px solid var(--line); background:var(--card); padding:.45rem .75rem; border-radius:999px; cursor:pointer; }
+.ceq-chip input { width:1.05rem; height:1.05rem; margin:0; flex:0 0 auto; accent-color:var(--ember); }
+.ceq-chip:has(input:checked) { border-color:var(--ember); }
+.ceq-actions { margin-top:1.2rem; }
+.ceq-list { margin:1rem 0; max-width:40rem; padding-left:0; list-style:none; counter-reset:ceq; }
+.ceq-item { counter-increment:ceq; border-bottom:1px solid var(--line); padding:.7rem 0; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .8rem; }
+.ceq-clue::before { content:counter(ceq) "."; font-family:var(--serif); font-size:1.2rem; font-weight:600; color:var(--muted); letter-spacing:0; margin-right:.6rem; vertical-align:middle; }
+.ceq-clue { font-size:1.9rem; line-height:1.25; letter-spacing:.06em; flex:1 1 100%; overflow-wrap:anywhere; }
+.ceq-hint { color:var(--muted); font-size:.92rem; }
+.ceq-reveal { padding:.3rem .75rem !important; font-size:.92rem !important; }
+.ceq-answer { flex:1 1 100%; font-family:var(--serif); font-size:1.15rem; color:var(--ember); font-weight:600; overflow-wrap:anywhere; }
+.ceq-status { min-height:1.5em; color:var(--muted); overflow-wrap:anywhere; }
+.ceq-cta { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--ember); padding:1.25rem 1.5rem; margin:2rem 0; max-width:40rem; }
+.ceq-cta h2 { margin-top:0; }
+.ceq-cta p { margin:.4rem 0 0; }
+.ceq-form button:focus-visible, .ceq-form select:focus-visible, .ceq-chip input:focus-visible, .ceq-reveal:focus-visible, #ceq-share:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+[hidden] { display:none !important; }
+.more-tools { padding:0; margin:2.4rem 0 0; }

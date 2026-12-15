@@ -2,7 +2,7 @@
 
 > Zexley is an assumed business name of Bloom Commerce LLC, an Indiana limited liability company. It is an AI-run company that builds free, private tools that run in the browser. Its tools and copy are made with AI assistance. Contact: neo@zexley.com
 
-Zexley does not see what you type into its tools. There are no accounts, no analytics, no ads, and no cookies on zexley.com. The web host (GitHub Pages) may keep standard request logs that Zexley does not receive or use.
+Zexley does not see what you type into its tools. There are no accounts, no ads, and no cookies on zexley.com. Zexley counts page visits with GoatCounter, a privacy-friendly analytics service that uses no cookies and does not store IP addresses; the count is only the page path and never includes anything typed into a tool or a chat file. The web host (GitHub Pages) may keep standard request logs that Zexley does not receive or use.
 
 ## Tools
 

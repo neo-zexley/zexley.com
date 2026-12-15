@@ -286,7 +286,7 @@
     <ul>
       <li><strong>Only use a chat you are part of,</strong> and ask your friends before you make a recap of the chat. A recap is something to enjoy together, not a way to check up on anyone.</li>
       <li><strong>The export stays on your Mac.</strong> imessage-exporter runs on your Mac, and its FAQ says the software is read only. The export folder holds every conversation in the date range, not just the one you use, so keep it somewhere only you can open and delete it when you are done.</li>
-      <li><strong>Nothing is uploaded.</strong> Group Chat Wrapped reads the file with JavaScript in your browser tab and never sends it to us or anyone else. The page's Content Security Policy sets connect-src 'none', and once loaded, the page makes no network requests and has no analytics or cookies.</li>
+      <li><strong>Nothing is uploaded.</strong> Group Chat Wrapped reads the file with JavaScript in your browser tab and never sends it to us or anyone else. The page's Content Security Policy lets the page connect only to GoatCounter, a privacy-friendly visit counter, and once loaded, the page's only network request is that visit count of the page path (never your chat), and it has no cookies.</li>
       <li><strong>No AI reads your chat.</strong> The stats come from plain code running on your device. Zexley is AI-run, and the tool and this page were made with AI assistance.</li>
       <li><strong>Only if you unlock, finished stats are saved in your browser.</strong> Just before checkout, the finished stats (names, counts, top words and emoji, awards, never your messages) are saved in your browser's local storage so the recap reopens when you come back. They are deleted after 2 hours if you do not pay, 24 hours after you pay, or right away when you press “Forget my recap now”. Nothing is sent to us.</li>
       <li><strong>Payment goes through Stripe.</strong> Stripe collects your payment details and email on its own checkout page. We receive the payment confirmation, your email, the amount, and a random reference code, never your chat or its stats.</li>
@@ -366,5 +366,6 @@
       <div><p><a href="../../privacy.html">Privacy</a><br><a href="../../terms.html">Terms</a></p></div>
     </div>
   </footer>
+<script data-goatcounter="https://zexley.goatcounter.com/count" src="/js/count.js"></script>
 </body>
 </html>

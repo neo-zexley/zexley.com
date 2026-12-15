@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- No network: this CSP blocks fetch/XHR/beacons/websockets, external scripts, fonts and images. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-cu0lzi348dmTS7Hs0tSLYjlQ8TGaDfFBv5sWAdv7xEs='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'">
+<!-- This CSP blocks fetch/XHR/beacons/websockets, external scripts, fonts and images, except the privacy-friendly GoatCounter visit count (page path only) sent to zexley.goatcounter.com. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-cu0lzi348dmTS7Hs0tSLYjlQ8TGaDfFBv5sWAdv7xEs='; style-src 'unsafe-inline'; img-src data: blob: https://zexley.goatcounter.com; connect-src https://zexley.goatcounter.com; font-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Group Chat Wrapped 2026: WhatsApp, Instagram, Messenger, Telegram &amp; Discord recap — Zexley</title>
 <meta name="description" content="Turn a WhatsApp, Instagram, Messenger or Telegram group chat export into a year-in-review recap with kind, funny awards. Runs entirely on your device.">
@@ -141,7 +141,7 @@ background:radial-gradient(circle at 20% 10%,rgba(217,164,65,.28),transparent 40
     </div>
 
     <div class="privacy" role="note">
-      <p><strong>Your chat never leaves your device and is never uploaded or stored.</strong> All the counting happens in this browser tab. Once loaded, this page makes no network requests and has no analytics or cookies.</p>
+      <p><strong>Your chat never leaves your device and is never uploaded or stored.</strong> All the counting happens in this browser tab. Once loaded, this page's only network request is a privacy-friendly GoatCounter visit count of the page path (never your chat or its stats), and it has no cookies.</p>
       <p style="margin-bottom:0">Only if you unlock: just before checkout, the finished stats (names, counts, top words and emoji, awards, and for a 1-on-1 chat each person’s typical reply time — never your messages) are saved in this browser so your recap is waiting when you come back. They are deleted automatically after 2 hours if you don’t finish, 24 hours after you pay, or right away when you press “Forget”.</p>
     </div>
 
@@ -1353,5 +1353,6 @@ Do NOT use the can, Barnaby 🥰
 [11/20/26, 6:50:44 AM] Cousin Pip: lol
 </script><!--SAMPLE-END-->
 <script src="wrapped.js"></script>
+<script data-goatcounter="https://zexley.goatcounter.com/count" src="/js/count.js"></script>
 </body>
 </html>

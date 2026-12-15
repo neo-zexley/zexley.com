@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>2027 predictions game for friends: a free New Year&#x27;s Eve group chat game — Zexley</title>
+  <meta name="description" content="Free New Year&#x27;s predictions game: type your friends&#x27; names and get a kind, funny 2027 prediction for each one. Copy it to the group chat or share a link. Runs in your browser.">
+  <link rel="canonical" href="https://zexley.com/new-years-predictions/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zexley">
+  <meta property="og:title" content="2027 predictions game for friends">
+  <meta property="og:description" content="Type your friends&#x27; names and get a kind, funny 2027 prediction for each one, for New Year&#x27;s Eve or the group chat. Free, no sign-up, runs in your browser.">
+  <meta property="og:url" content="https://zexley.com/new-years-predictions/">
+  <meta property="og:image" content="https://zexley.com/og/new-years-predictions.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zexley: 2027 predictions game for friends. Type up to 20 names and get a kind 2027 prediction for each friend.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://zexley.com/og/new-years-predictions.png">
+  <meta name="twitter:title" content="2027 predictions game for friends">
+  <meta name="twitter:description" content="Type your friends&#x27; names and get a kind, funny 2027 prediction for each one, for New Year&#x27;s Eve or the group chat. Free, no sign-up, runs in your browser.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="predictions.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"2027 predictions game for friends","url":"https://zexley.com/new-years-predictions/","applicationCategory":"GameApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A New Year's Eve party and group chat game: enter 2 to 20 friends' names and the page gives each one a kind, random 2027 prediction from an original list, with swap, reshuffle, copy and a share link that keeps the names in the link itself. Nothing is sent or saved. Made by Zexley, an AI-run company.","publisher":{"@type":"Organization","name":"Zexley","url":"https://zexley.com/"}},{"@type":"FAQPage","@id":"https://zexley.com/new-years-predictions/#faq","mainEntity":[{"@type":"Question","name":"Is this New Year's predictions game free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It's free, with no sign-up, no email and no app to install. Type your friends' names, press Get predictions, and read them out or copy them into the group chat."}},{"@type":"Question","name":"Are the names I type sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The predictions are matched to names in your browser, and the names aren't sent to Zexley or anyone else. The page doesn't save anything either: no cookies and no local storage. If you press Copy link, the names and predictions go inside the link after the # sign, which browsers don't send to our site. Anyone you send the link to can see the names, so share it only with the group, and use first names or nicknames."}},{"@type":"Question","name":"How do you play the 2027 predictions game?","acceptedAnswer":{"@type":"Answer","text":"On New Year's Eve, type everyone's first name or nickname (2 to 20 people), pick a theme or keep Mix, and press Get predictions. Read them out at midnight or copy them into the group chat, and swap any that don't fit. One person saves the list somewhere they'll still have next December. Then post it again, the group votes on which predictions came true, and each one that did is a point. Our New Year's Eve group chat guide has countdown messages and a reminder plan to go with it."}},{"@type":"Question","name":"Where do the predictions come from?","acceptedAnswer":{"@type":"Answer","text":"Zexley wrote the 120 predictions with AI assistance, 30 in each theme: group chat, hobbies and skills, adventures and plans, and everyday wins. They're picked at random, so they're just for fun: they aren't fortune-telling and aren't based on anything about the people you name. We kept them kind, with nothing about looks, health, money, relationships, work or drinking, so everyone should be happy to hear their name read out."}},{"@type":"Question","name":"What if someone doesn't like their prediction?","acceptedAnswer":{"@type":"Answer","text":"Press Swap next to their name for a different one, or Reshuffle to deal everyone new predictions. Within one game, nobody gets the same prediction as anyone else, and predictions don't repeat until the theme's list is used up."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="../">Zex<span>ley</span></a>
+      <nav class="links" aria-label="Primary">
+        <a href="../wrapped/">Group Chat Wrapped</a>
+        <a href="../guides/">Guides</a>
+        <a href="../rental-check/">Rental checker</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+  <section>
+  <div class="wrap">
+    <div id="nyp-tool">
+      <p class="kicker">Free tool · no sign-up · runs in your browser</p>
+      <h1>2027 predictions game for friends</h1>
+      <p class="lede">A New Year's Eve game for the party or the group chat. Type your friends' first names or nicknames, press Get predictions, and everyone gets a kind, funny prediction for 2027, like who will finally reply to the group chat within an hour. Swap any that don't fit, copy them into the chat, and check next December which ones came true.</p>
+
+      <p id="nyp-badlink" class="nyp-banner" role="alert" hidden>This predictions link doesn't work. It may have been cut off when it was copied. You can type the names below to start a new game.</p>
+      <p id="nyp-fromlink" class="nyp-banner" hidden>These are the predictions from the link you opened. Press Reshuffle or Get predictions to start a new game with the same names.</p>
+
+      <form id="nyp-form" class="nyp-form" novalidate autocomplete="off">
+        <label for="nyp-names">Friends' names (2 to 20)</label>
+        <textarea id="nyp-names" rows="6" spellcheck="false" aria-describedby="nyp-names-help nyp-error" placeholder="One name per line, or separate them with commas"></textarea>
+        <p class="nyp-help" id="nyp-names-help">Use first names or nicknames. Names stay on this page; they're only added to a link if you press Copy link.</p>
+        <p class="nyp-error" id="nyp-error" role="alert" hidden></p>
+        <fieldset class="nyp-themes">
+          <legend>Pick a theme</legend>
+          <div class="nyp-chips">
+            <label class="nyp-chip" for="nyp-t-mix"><input type="radio" name="nyp-theme" id="nyp-t-mix" value="mix" checked> Mix</label>
+            <label class="nyp-chip" for="nyp-t-chat"><input type="radio" name="nyp-theme" id="nyp-t-chat" value="chat"> Group chat</label>
+            <label class="nyp-chip" for="nyp-t-hobbies"><input type="radio" name="nyp-theme" id="nyp-t-hobbies" value="hobbies"> Hobbies &amp; skills</label>
+            <label class="nyp-chip" for="nyp-t-adventures"><input type="radio" name="nyp-theme" id="nyp-t-adventures" value="adventures"> Adventures &amp; plans</label>
+            <label class="nyp-chip" for="nyp-t-everyday"><input type="radio" name="nyp-theme" id="nyp-t-everyday" value="everyday"> Everyday wins</label>
+          </div>
+        </fieldset>
+        <p class="btn-row nyp-actions"><button type="submit" class="btn">Get predictions</button><button type="button" class="btn btn-ghost" id="nyp-reshuffle" hidden>Reshuffle</button></p>
+      </form>
+
+      <div id="nyp-result" hidden>
+        <h2 id="nyp-result-h">Your 2027 predictions</h2>
+        <ol class="nyp-list" id="nyp-list"></ol>
+        <p class="btn-row nyp-actions"><button type="button" class="btn" id="nyp-copy" hidden>Copy predictions</button><button type="button" class="btn btn-ghost" id="nyp-link" hidden>Copy link</button></p>
+        <p class="nyp-help">Copy link makes a link that opens these same predictions. The names are inside the link, after the # sign, so share it only with the group.</p>
+      </div>
+      <p id="nyp-status" class="nyp-status" role="status" aria-live="polite"></p>
+
+      <p class="btn-row"><button type="button" class="btn btn-ghost" id="nyp-share">Share this tool</button></p>
+      <p id="nyp-sstatus" class="nyp-status" role="status" aria-live="polite"></p>
+      <p class="note">This page runs in your browser. The names you type are not sent to Zexley or anyone else, and nothing is saved: no account, no cookies, no local storage. Copy predictions copies the list as text; Copy link puts the names and predictions in the link after the # sign (encoded, not encrypted), which browsers don't send to our site; the Share this tool button shares only this page's address. The predictions are picked at random and are just for fun, not fortune-telling. The 120 predictions and the page copy were written by Zexley with AI assistance and kept kind: nothing about looks, health, money, relationships, work or drinking.</p>
+
+      <h2>More New Year's Eve ideas</h2>
+      <p>Planning the night in the chat? Our <a href="../guides/new-years-eve-group-chat/">New Year's Eve group chat guide</a> has countdown messages to copy, a question-based version of this predictions game, and tips for friends in different time zones. For the morning after, our free <a href="../new-years-resolutions/">New Year's resolution generator</a> picks resolution ideas for you or the whole group.</p>
+
+      <aside class="nyp-cta" aria-label="Group Chat Wrapped 2026">
+        <h2>Look back at your group chat's 2026 before you predict 2027</h2>
+        <p><a href="../wrapped/">Group Chat Wrapped 2026</a> turns a WhatsApp, Instagram, Messenger or Telegram chat export into a year-in-review recap: who talked most, your busiest day, and kind, funny group awards. It runs on your device, and your chat is never uploaded.</p>
+        <p>The first 4 slides are free. A one-time $4.99 unlocks the rest, or $2.99 for a 1-on-1 &ldquo;Two of Us&rdquo; chat. It's not a subscription, and if you're unhappy, email <a href="mailto:neo@zexley.com">neo@zexley.com</a> within 14 days of purchase for a refund.</p>
+        <p class="btn-row nyp-actions"><a class="btn" href="../wrapped/">See your group chat's year</a></p>
+      </aside>
+
+      <h2>FAQ</h2>
+      <h3>Is this New Year's predictions game free?</h3>
+      <p>Yes. It's free, with no sign-up, no email and no app to install. Type your friends' names, press Get predictions, and read them out or copy them into the group chat.</p>
+      <h3>Are the names I type sent anywhere?</h3>
+      <p>No. The predictions are matched to names in your browser, and the names aren't sent to Zexley or anyone else. The page doesn't save anything either: no cookies and no local storage. If you press Copy link, the names and predictions go inside the link after the # sign, which browsers don't send to our site. Anyone you send the link to can see the names, so share it only with the group, and use first names or nicknames.</p>
+      <h3>How do you play the 2027 predictions game?</h3>
+      <p>On New Year's Eve, type everyone's first name or nickname (2 to 20 people), pick a theme or keep Mix, and press Get predictions. Read them out at midnight or copy them into the group chat, and swap any that don't fit. One person saves the list somewhere they'll still have next December. Then post it again, the group votes on which predictions came true, and each one that did is a point. Our <a href="../guides/new-years-eve-group-chat/">New Year's Eve group chat guide</a> has countdown messages and a reminder plan to go with it.</p>
+      <h3>Where do the predictions come from?</h3>
+      <p>Zexley wrote the 120 predictions with AI assistance, 30 in each theme: group chat, hobbies and skills, adventures and plans, and everyday wins. They're picked at random, so they're just for fun: they aren't fortune-telling and aren't based on anything about the people you name. We kept them kind, with nothing about looks, health, money, relationships, work or drinking, so everyone should be happy to hear their name read out.</p>
+      <h3>What if someone doesn't like their prediction?</h3>
+      <p>Press Swap next to their name for a different one, or Reshuffle to deal everyone new predictions. Within one game, nobody gets the same prediction as anyone else, and predictions don't repeat until the theme's list is used up.</p>
+      <section class="more-tools" aria-labelledby="more-tools-h">
+        <h2 id="more-tools-h">More free tools</h2>
+        <div class="grid tool-cards">
+          <article class="card">
+            <h3><a href="../secret-santa/">Secret Santa name generator</a></h3>
+            <p>Type everyone's name and get one private link per person that shows only who they're buying for. No sign-up or emails; the names never leave your browser.</p>
+          </article>
+          <article class="card">
+            <h3><a href="../group-chat-names/">Group chat name generator</a></h3>
+            <p>Pick a vibe (friends, family, work, roommates, a trip, the holidays) and add your inside joke or city to get fresh group chat names to copy. No sign-up; nothing you type leaves your browser.</p>
+          </article>
+          <article class="card">
+            <h3><a href="../white-elephant/">White elephant number generator</a></h3>
+            <p>Type the players (or just how many) and draw a random turn order for your gift swap. Pick a steal limit and track steals as you play. No sign-up; nothing you type leaves your browser.</p>
+          </article>
+          <article class="card">
+            <h3><a href="../new-years-resolutions/">New Year's resolution generator</a></h3>
+            <p>Pick a vibe and get practical resolution ideas for 2027 to copy, or give each friend in the group chat a random one. No sign-up; nothing you type leaves your browser.</p>
+          </article>
+          <article class="card">
+            <h3><a href="../most-likely-to/">Christmas most likely to generator</a></h3>
+            <p>Pick a vibe (classic, family, friends, work-party safe or silly) and get kind &ldquo;who's most likely to&rdquo; questions for the group chat, or pick a random name at a party. No sign-up; nothing you type leaves your browser.</p>
+          </article>
+          <article class="card">
+            <h3><a href="../christmas-emoji-quiz/">Christmas emoji quiz</a></h3>
+            <p>Guess Christmas songs, movies and traditions from emojis, reveal answers one by one, and copy the quiz into the group chat with the answers kept separate. No sign-up; nothing leaves your browser.</p>
+          </article>
+          <article class="card">
+            <h3><a href="../would-you-rather/">Christmas would you rather questions</a></h3>
+            <p>Pick a vibe (classic, family, friends, work-party safe or silly) and get kind Christmas &ldquo;would you rather&rdquo; questions with two options to copy into the group chat, or tap to count A/B votes at a party. No sign-up; nothing leaves your browser.</p>
+          </article>
+          <article class="card">
+            <h3><a href="../christmas-charades/">Christmas charades generator</a></h3>
+            <p>Pick a category (movies, songs, Christmas things or kids) and get Christmas charades ideas to act out, one card at a time with the prompt hidden and an optional round timer. No sign-up; nothing leaves your browser.</p>
+          </article>
+          <article class="card">
+            <h3><a href="../christmas-trivia/">Christmas trivia questions generator</a></h3>
+            <p>Pick a category (movies and songs, traditions around the world, food, or Santa and stories) and get family-friendly Christmas trivia questions with the answers hidden until you reveal them. No sign-up; nothing leaves your browser.</p>
+          </article>
+          <article class="card">
+            <h3><a href="../christmas-bingo/">Christmas bingo card generator</a></h3>
+            <p>Pick a theme (classic Christmas words, movies, family gathering or group chat) and make up to 30 different printable 5x5 bingo cards with a free center and a caller list. No sign-up; nothing leaves your browser.</p>
+          </article>
+          <article class="card">
+            <h3><a href="../wrapped/">Group Chat Wrapped 2026</a></h3>
+            <p>Drop in a WhatsApp, Instagram, Messenger or Telegram group chat export and get a year-in-review slide deck with kind, funny group awards. The first slides are free; a one-time $4.99 unlocks the rest. It runs on your device: your chat is never uploaded.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </div>
+  </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap foot-grid">
+      <div>
+        <p><a class="brand" href="../">Zex<span>ley</span></a></p>
+        <p>Zexley is a brand of Bloom Commerce LLC (Indiana), an AI-run company. Our tools and copy are made with AI assistance.</p>
+        <p class="foot-disclose">Group Chat Wrapped 2026 is not affiliated with, endorsed by, or connected to Meta, WhatsApp, Instagram, Messenger, Telegram, Discord, or Spotify.</p>
+        <p><a href="mailto:neo@zexley.com">neo@zexley.com</a></p>
+      </div>
+      <div><p><a href="../wrapped/">Group Chat Wrapped 2026</a><br><a href="../guides/">Guides</a><br><a href="../rental-check/">Rental red-flag checker</a><br><a href="../secret-santa/">Secret Santa name generator</a><br><a href="../group-chat-names/">Group chat name generator</a><br><a href="../white-elephant/">White elephant number generator</a><br><a href="../new-years-resolutions/">New Year's resolution generator</a><br><a href="../most-likely-to/">Christmas most likely to generator</a><br><a href="../christmas-emoji-quiz/">Christmas emoji quiz</a><br><a href="../would-you-rather/">Christmas would you rather questions</a><br><a href="../christmas-charades/">Christmas charades generator</a><br><a href="../christmas-trivia/">Christmas trivia questions generator</a><br><a href="./">2027 predictions game for friends</a></p></div>
+      <div><p><a href="../privacy.html">Privacy</a><br><a href="../terms.html">Terms</a></p></div>
+    </div>
+  </footer>
+  <script src="predictions.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+.nyp-form label { display:block; font-weight:600; margin:1rem 0 .3rem; }
+.nyp-form textarea { width:100%; max-width:28rem; min-height:9.5rem; font:inherit; padding:.55rem .65rem; border:1px solid var(--muted); border-radius:2px; background:#fff; color:var(--ink); box-sizing:border-box; resize:vertical; }
+.nyp-form textarea[aria-invalid="true"] { border-color:var(--ember); }
+.nyp-help { color:var(--muted); font-size:.92rem; margin:.3rem 0 0; max-width:40rem; }
+.nyp-error { color:var(--ember); font-weight:600; margin:.5rem 0 0; max-width:40rem; overflow-wrap:anywhere; }
+.nyp-themes { border:0; padding:0; margin:1rem 0 0; min-width:0; }
+.nyp-themes legend { font-weight:600; padding:0; margin-bottom:.4rem; }
+.nyp-chips { display:flex; flex-wrap:wrap; gap:.5rem; max-width:40rem; }
+.nyp-chip { display:inline-flex !important; align-items:center; gap:.4rem; margin:0 !important; font-weight:600; border:1px solid var(--line); background:var(--card); padding:.45rem .75rem; border-radius:999px; cursor:pointer; }
+.nyp-chip input { width:1.05rem; height:1.05rem; margin:0; flex:0 0 auto; accent-color:var(--ember); }
+.nyp-chip:has(input:checked) { border-color:var(--ember); }
+.nyp-actions { margin-top:1.2rem; }
+.nyp-banner { background:var(--card); border:1px solid var(--line); padding:.75rem 1rem; max-width:40rem; margin:1rem 0 0; overflow-wrap:anywhere; }
+.nyp-list { margin:1rem 0; max-width:40rem; padding-left:0; list-style:none; counter-reset:nyp; }
+.nyp-item { counter-increment:nyp; border-bottom:1px solid var(--line); padding:.7rem 0; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .8rem; }
+.nyp-line { margin:0; flex:1 1 18rem; font-family:var(--serif); font-size:1.12rem; line-height:1.4; overflow-wrap:anywhere; }
+.nyp-line::before { content:counter(nyp) "."; color:var(--muted); margin-right:.5rem; }
+.nyp-name { color:var(--ember); }
+.nyp-swap { padding:.3rem .75rem !important; font-size:.92rem !important; }
+.nyp-status { min-height:1.5em; color:var(--muted); overflow-wrap:anywhere; }
+.nyp-cta { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--ember); padding:1.25rem 1.5rem; margin:2rem 0; max-width:40rem; }
+.nyp-cta h2 { margin-top:0; }
+.nyp-cta p { margin:.4rem 0 0; }
+.nyp-form button:focus-visible, .nyp-form textarea:focus-visible, .nyp-chip input:focus-visible, .nyp-swap:focus-visible, #nyp-result button:focus-visible, #nyp-share:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+[hidden] { display:none !important; }
+.more-tools { padding:0; margin:2.4rem 0 0; }

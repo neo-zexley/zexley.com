@@ -1,0 +1,87 @@
+/* Zexley Holiday Party Pack: local stylesheet only. */
+.pp-price { font-family: var(--serif); font-size: 2.2rem; margin: 0 0 .25rem; }
+.pp-price small { font-size: 1rem; color: var(--muted); font-family: var(--sans); font-weight: 400; }
+.pp-kits { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); margin: 1.4rem 0; }
+.pp-kits .card ul { margin: .5rem 0 0; padding-left: 1.1rem; color: var(--muted); }
+.pp-buybox { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--ember); padding: 1.25rem 1.5rem; margin: 1.6rem 0; max-width: 44rem; }
+.pp-buybox p { margin: .5rem 0 0; }
+.pp-preview { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); align-items: start; margin: 1rem 0; }
+.pp-preview figure { margin: 0; }
+.pp-preview figcaption { color: var(--muted); font-size: .92rem; margin-top: .4rem; }
+#pp-sample-card, #pp-card-canvas { width: 100%; max-width: 27rem; height: auto; border: 1px solid var(--line); background: #fff; display: block; }
+.pp-form label { display: block; font-weight: 600; margin: 1rem 0 .3rem; }
+.pp-form textarea, .pp-form input, .pp-form select { width: 100%; max-width: 36rem; font: inherit; padding: .55rem .65rem; border: 1px solid var(--muted); border-radius: 2px; background: #fff; color: var(--ink); }
+.pp-form textarea { min-height: 8rem; }
+.pp-form .hint { color: var(--muted); font-size: .92rem; margin: .25rem 0 0; }
+.pp-form .pp-check-row { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; max-width: 36rem; }
+.pp-form .pp-check-row input { width: auto; margin-top: .35rem; }
+.pp-row { display: grid; gap: 0 1rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); max-width: 36rem; }
+.pp-error { border-left: 4px solid var(--ember); background: var(--card); padding: .7rem 1rem; margin: 1rem 0; max-width: 36rem; }
+.pp-status { min-height: 1.5em; color: var(--muted); }
+.pp-notice { border: 1px solid var(--line); border-left: 4px solid var(--ok); background: var(--card); padding: .8rem 1rem; max-width: 36rem; margin: 1rem 0; }
+.pp-kit { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1rem; }
+.pp-btns { display: flex; gap: .6rem; flex-wrap: wrap; margin: .8rem 0; }
+.pp-form button:focus-visible, .pp-btns button:focus-visible, .pp-buybox a:focus-visible, #pp-forget:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* printable sheets (also shown on screen as the preview) */
+#pp-print-area:empty { display: none; }
+#pp-print-area { margin: 1.5rem 0; }
+.pp-sheet { background: #fff; color: #111; border: 1px solid var(--line); padding: .5in; margin: 0 0 1rem; width: 100%; max-width: 8.5in; overflow-x: auto; font-family: var(--sans); font-size: 11pt; line-height: 1.35; }
+.pp-sheet h2 { font-size: 16pt; margin: 0 0 .15in; }
+.pp-sheet h2 small { font-weight: 400; font-size: 10pt; color: #444; }
+.pp-sheet h3 { font-size: 12pt; margin: .15in 0 .05in; }
+.pp-foot { font-size: 8pt; color: #666; margin: .15in 0 0; text-align: center; }
+.pp-meta { color: #444; font-size: 10pt; margin: 0 0 .1in; }
+.pp-cut { font-size: 10pt !important; color: #555; font-weight: 400; }
+.pp-tag-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 2.3in; }
+.pp-tag { border: 1px dashed #777; padding: .12in; display: flex; flex-direction: column; justify-content: space-between; text-align: center; overflow: hidden; }
+.pp-tag-top { font-size: 9pt; text-transform: uppercase; letter-spacing: .08em; color: #8a2e10; overflow-wrap: anywhere; }
+.pp-tag-label { font-size: 10pt; color: #555; }
+.pp-tag-name { font-family: var(--serif); font-size: 20pt; font-weight: 700; line-height: 1.1; overflow-wrap: anywhere; }
+.pp-tag-name.pp-blank { border-bottom: 1px solid #777; height: .3in; }
+.pp-tag-from { font-size: 9pt; color: #555; }
+.pp-wish-grid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 4.6in; gap: .15in; }
+.pp-wish { border: 1px dashed #777; padding: .15in; overflow: hidden; }
+.pp-wish h3 { font-family: var(--serif); font-size: 14pt; margin: 0 0 .04in; overflow-wrap: anywhere; }
+.pp-wl { display: flex; gap: .08in; align-items: flex-end; margin: .2in 0 0; font-size: 10pt; }
+.pp-wl span { white-space: nowrap; }
+.pp-wl i { flex: 1; border-bottom: 1px solid #555; height: .2in; }
+.pp-clue { border: 1px dashed #777; padding: .1in .15in; height: 1.5in; margin: 0 0 .06in; overflow: hidden; }
+.pp-clue h3 { margin: 0; font-size: 11pt; overflow-wrap: anywhere; }
+.pp-clue h3 small { font-weight: 400; color: #555; font-size: 8.5pt; }
+.pp-clue .pp-wl { margin-top: .12in; }
+.pp-ballot { border: 1px dashed #777; padding: .15in; height: 4.8in; overflow: hidden; margin: 0 0 .1in; }
+.pp-ballot h3 { font-family: var(--serif); font-size: 14pt; margin: 0 0 .04in; overflow-wrap: anywhere; }
+.pp-ballot ul { list-style: none; padding: 0; margin: .1in 0; column-gap: .15in; }
+.pp-cols-3 { columns: 3; }
+.pp-small { font-size: 9pt; }
+.pp-ballot li { break-inside: avoid; margin: 0 0 .05in; overflow-wrap: anywhere; }
+.pp-box { display: inline-block; width: .15in; height: .15in; border: 1px solid #333; vertical-align: middle; margin-right: .05in; }
+.pp-check { list-style: none; padding-left: 0; }
+.pp-check li::before { content: "\2610  "; }
+.pp-games { columns: 1; }
+.pp-qa { padding-left: 1.3em; margin: 0; columns: 2; column-gap: .35in; }
+.pp-qa li { margin: 0 0 .09in; break-inside: avoid; }
+.pp-q { display: block; font-size: 10pt; }
+.pp-a { display: block; font-size: 10pt; font-weight: 700; color: #8a2e10; }
+.pp-team { font-size: 12pt; margin: 0 0 .1in; display: flex; gap: .1in; align-items: flex-end; }
+.pp-team i { flex: 1; border-bottom: 1px solid #333; height: .25in; }
+.pp-lines { padding-left: 1.6em; margin: 0; }
+.pp-lines li { height: .36in; }
+.pp-lines li i { display: block; border-bottom: 1px solid #555; height: .3in; }
+.pp-score { font-size: 12pt; text-align: right; margin: .1in 0 0; }
+.pp-table { width: 100%; border-collapse: collapse; }
+.pp-table th, .pp-table td { border: 1px solid #333; padding: .08in; height: .6in; text-align: center; }
+.pp-table th:first-child, .pp-table td:first-child { width: 28%; text-align: left; }
+.pp-guide ol, .pp-guide ul, .pp-run ol, .pp-run ul { margin: .04in 0 .04in; padding-left: 1.3em; }
+.pp-guide li, .pp-run li { margin: 0 0 .05in; }
+
+@media print {
+  @page { size: letter; margin: .5in; }
+  body { background: #fff; }
+  header.site, footer.site, .skip, #pp-screen { display: none !important; }
+  #pp-print-area { margin: 0; }
+  .pp-sheet { border: 0; padding: 0; margin: 0; max-width: none; overflow: visible; break-after: page; page-break-after: always; }
+  .pp-sheet:last-child { break-after: auto; page-break-after: auto; }
+}

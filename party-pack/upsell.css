@@ -1,0 +1,3 @@
+.pp-upsell { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--ember); padding: 1.25rem 1.5rem; margin: 2rem 0; max-width: 40rem; }
+.pp-upsell h2 { margin-top: 0; }
+.pp-upsell p { margin: .4rem 0 0; }

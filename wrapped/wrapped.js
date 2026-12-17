@@ -637,7 +637,7 @@
     var groupName = null;
     for (i = msgs.length - 1; i >= 0; i--) {
       var gm = msgs[i].type === 'system' && /^(?:.+ named the conversation |The conversation was named )(.+)$/.exec(msgs[i].text);
-      if (gm) { groupName = gm[1]; break; }
+      if (gm) { groupName = gm[1].trim().replace(/^[“”"'‘’]+|[“”"'‘’]+$/g, ''); break; }
     }
     return { messages: msgs, dateOrder: 'mdy', groupName: groupName, format: 'imessage' };
   }
@@ -1752,6 +1752,10 @@
         note.appendChild(ta);
         note.appendChild(document.createTextNode('.'));
         lock.appendChild(note);
+        if (state.paidMarker && state.paidPlan === 'pair' && !isPair(S)) {
+          // QA fix Dec 17, 2026: explain why a paid 1-on-1 unlock leaves a group chat locked.
+          lock.appendChild(el('p', 'lock-note pair-plan-note', 'Your ' + PAIR_PRICE + ' unlock is for 1-on-1 chats: it covers chats between two people, so this group chat stays locked. To unlock this group chat, use the ' + PRICE + ' group option above.'));
+        }
         s.node.appendChild(lock);
       }
       track.appendChild(s.node);
@@ -1797,12 +1801,16 @@
     if (rec) { root.location.assign(paymentUrl(rec.ref, link)); return; }
     // Storage blocked (some private modes): keep this tab's deck and pay in a new tab.
     root.open(link, '_blank', 'noopener');
+    $('#preview-unlock').hidden = !PROTOTYPE_PREVIEW;   // QA fix Dec 17, 2026: never show the prototype-only buttons in production
+    $('#simulate-return').hidden = !PROTOTYPE_PREVIEW;
     note.hidden = false;
-    note.querySelector('.pay-msg').textContent = 'Checkout opened in a new tab. Your browser blocks on-device storage, so keep this tab open and come back to it after paying.';
+    // QA fix Dec 17, 2026: say plainly what happens after paying when storage is blocked.
+    note.querySelector('.pay-msg').textContent = 'Checkout opened in a new tab. Your browser blocks on-device storage, so after you pay, the page that opens will ask you to load your chat again, and it will open fully unlocked.';
   }
 
   // PROTOTYPE ONLY: does exactly what a real checkout return would do, without Stripe.
   function simulateReturn() {
+    if (!PROTOTYPE_PREVIEW) return; // QA fix Dec 17, 2026: prototype only
     var rec = store() && saveRecord(store(), state.stats);
     if (!rec) { setStatus('This browser blocks on-device storage, so the return cannot be simulated.', true); return; }
     root.location.assign(root.location.pathname + '?unlocked=1' + (isPair(state.stats) ? '&plan=pair' : ''));
@@ -1960,7 +1968,8 @@
   function reset() { state = { stats: null, slides: [], idx: 0, unlocked: false, paidMarker: state.paidMarker, paidPlan: state.paidPlan }; $('#deck-msg').hidden = true; $('#slides').textContent = ''; $('#deck').hidden = true; $('#intro').hidden = false; $('#paynote').hidden = true; $('#file').value = ''; $('#picker').hidden = true; setStatus(''); }
 
   function applyBrand() {
-    doc.title = BRAND_NAME + ' — Zexley';
+    // QA fix Dec 17, 2026: keep the keyword-rich <title> written in index.html.
+    if (!doc.title) doc.title = BRAND_NAME + ' — Zexley';
     var n = doc.querySelectorAll('[data-brand]');
     for (var i = 0; i < n.length; i++) n[i].textContent = BRAND_NAME;
   }
@@ -1991,7 +2000,8 @@
     setupShareButton();
     setupInviteButton(); // share-loop v2
     $('#restart').addEventListener('click', reset);
-    $('#preview-unlock').addEventListener('click', function () { state.unlocked = true; applyLock(); $('#paynote').hidden = true; });
+    $('#preview-unlock').hidden = !PROTOTYPE_PREVIEW; $('#simulate-return').hidden = !PROTOTYPE_PREVIEW; // QA fix Dec 17, 2026
+    $('#preview-unlock').addEventListener('click', function () { if (!PROTOTYPE_PREVIEW) return; state.unlocked = true; applyLock(); $('#paynote').hidden = true; });
     $('#paynote-close').addEventListener('click', function () { $('#paynote').hidden = true; });
     $('#simulate-return').addEventListener('click', simulateReturn);
     $('#forget').addEventListener('click', forgetNow);

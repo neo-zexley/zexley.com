@@ -42,7 +42,9 @@
   // This is an HONOR SYSTEM: anyone can type that URL. Nothing is verified with Stripe.
   var STORE_KEY = 'zexley-recap-v1';
   var PENDING_TTL_MS = 2 * 3600000;   // saved stats wait at most 2 hours for a return from checkout
-  var PAID_TTL_MS = 24 * 3600000;     // after a paid return, kept 24 hours (or until "Forget")
+  var PAID_UNLOCK_DAYS = 7;          // THE ONE PLACE for how long a paid unlock marker is kept on the device (owner-approved Dec 17, 2026). Change this and the matching Privacy sentence together.
+  var PAID_TTL_MS = PAID_UNLOCK_DAYS * 24 * 3600000; // derived from PAID_UNLOCK_DAYS (or until "Forget")
+  var PAID_STATS_TTL_MS = 24 * 3600000; // the saved recap stats after a paid return are still kept only 24 hours
   // ===============================================================
 
   // ---------- Parsing ----------
@@ -1122,6 +1124,14 @@
     if (!raw) return null;
     var rec = null; try { rec = JSON.parse(raw); } catch (e) { rec = null; }
     if (!rec || rec.v !== 1 || typeof rec.expiresAt !== 'number' || rec.expiresAt <= now) { forgetRecord(storage); return null; }
+    if (rec.paid) {
+      // Dec 17, 2026: the unlock marker lasts PAID_UNLOCK_DAYS days, but the saved stats are dropped 24 hours after payment.
+      var paidAt = typeof rec.paidAt === 'number' ? rec.paidAt : rec.savedAt;
+      var changed = false;
+      if (typeof paidAt === 'number' && rec.expiresAt < paidAt + PAID_TTL_MS) { rec.expiresAt = paidAt + PAID_TTL_MS; changed = true; } // older 24-hour markers get the new PAID_UNLOCK_DAYS length
+      if (rec.stats && typeof paidAt === 'number' && paidAt + PAID_STATS_TTL_MS <= now) { rec.stats = null; changed = true; }
+      if (changed) { try { storage.setItem(STORE_KEY, JSON.stringify(rec)); } catch (e) { /* ignore */ } }
+    }
     return rec;
   }
   function forgetRecord(storage) { try { storage.removeItem(STORE_KEY); } catch (e) { /* ignore */ } }
@@ -1829,7 +1839,7 @@
   function showSaved(rec) {
     var box = $('#saved'); box.hidden = false;
     box.querySelector('.saved-msg').textContent = rec.stats
-      ? (rec.paid ? 'Your unlocked recap' : 'Your recap') + (rec.stats.pair ? ' for ' + rec.stats.pair.names.join(' & ') : rec.stats.groupName ? ' for “' + rec.stats.groupName + '”' : '') + ' is saved on this device until ' + fmtClock(rec.expiresAt) + '. Only the stats are saved, never your messages.'
+      ? (rec.paid ? 'Your unlocked recap' : 'Your recap') + (rec.stats.pair ? ' for ' + rec.stats.pair.names.join(' & ') : rec.stats.groupName ? ' for “' + rec.stats.groupName + '”' : '') + ' is saved on this device until ' + fmtClock(rec.paid ? Math.min(rec.expiresAt, (typeof rec.paidAt === 'number' ? rec.paidAt : rec.savedAt) + PAID_STATS_TTL_MS) : rec.expiresAt) + (rec.paid ? ', and your unlock is remembered for ' + PAID_UNLOCK_DAYS + ' days' : '') + '. Only the stats are saved, never your messages.'
       : 'Your unlock is remembered on this device until ' + fmtClock(rec.expiresAt) + '. Load your ' + (rec.paidPlan === 'pair' ? '1-on-1 ' : '') + 'chat and it opens fully unlocked. No chat data is saved.';
     scheduleExpiry(rec);
     $('#saved-open').hidden = !rec.stats;
@@ -1840,7 +1850,9 @@
   function scheduleExpiry(rec) {
     if (expiryTimer) clearTimeout(expiryTimer);
     var ms = rec.expiresAt - Date.now();
-    if (ms > 0 && ms < 2147483647) expiryTimer = setTimeout(function () { var s = store(); if (s) loadRecord(s); }, ms + 1000);
+    // Dec 17, 2026: also drop paid stats at their own 24-hour limit while the tab stays open.
+    if (rec.paid && rec.stats) { var paidAt = typeof rec.paidAt === 'number' ? rec.paidAt : rec.savedAt; if (typeof paidAt === 'number') ms = Math.min(ms, paidAt + PAID_STATS_TTL_MS - Date.now()); }
+    if (ms > 0 && ms < 2147483647) expiryTimer = setTimeout(function () { var s = store(); if (s) loadRecord(s); scheduleExpiry(rec); }, ms + 1000);
   }
 
   function restore(rec) {
@@ -1862,11 +1874,11 @@
           setStatus('Thanks for paying! That checkout was the $2.99 one for 1-on-1 chats, but your saved recap is a group chat, so it stays locked. Email neo@zexley.com and we’ll sort it out or refund you.', true);
           showSaved(rec); return;
         }
-        if (rec) { markPaid(s, rec, null, ret.plan); state.paidMarker = true; state.paidPlan = rec.paidPlan || null; if (rec.stats) { $('#deck-msg').hidden = false; $('#deck-msg').textContent = 'Thanks! Your full recap is unlocked. It is kept on this device until ' + fmtClock(rec.expiresAt) + ', or press “Forget my recap now”.'; restore(rec); return; } }
+        if (rec) { markPaid(s, rec, null, ret.plan); state.paidMarker = true; state.paidPlan = rec.paidPlan || null; if (rec.stats) { $('#deck-msg').hidden = false; $('#deck-msg').textContent = 'Thanks! Your full recap is unlocked. Your unlocked recap is kept on this device until ' + fmtClock(Math.min(rec.expiresAt, (rec.paidAt || Date.now()) + PAID_STATS_TTL_MS)) + ', and your unlock is remembered for ' + PAID_UNLOCK_DAYS + ' days, or press “Forget my recap now”. If your deck ever locks again after you paid, email neo@zexley.com with your receipt and we’ll sort it out.'; restore(rec); return; } }
         // Paid, but the saved stats are gone (expired, other browser, storage blocked).
         var marker = s && saveRecord(s, null, { paid: true, plan: ret.plan }); if (marker) scheduleExpiry(marker);
         state.paidMarker = true; state.paidPlan = ret.plan === 'pair' ? 'pair' : null;
-        setStatus(ret.plan === 'pair' ? 'Thanks for paying! Your saved recap is no longer on this device. Load your 1-on-1 chat again and it will open fully unlocked.' : 'Thanks for paying! Your saved recap is no longer on this device. Load your chat again and it will open fully unlocked.');
+        setStatus(ret.plan === 'pair' ? 'Thanks for paying! Your saved recap is no longer on this device. Load your 1-on-1 chat again and it will open fully unlocked. If your deck ever locks again after you paid, email neo@zexley.com with your receipt and we’ll sort it out.' : 'Thanks for paying! Your saved recap is no longer on this device. Load your chat again and it will open fully unlocked. If your deck ever locks again after you paid, email neo@zexley.com with your receipt and we’ll sort it out.');
         return;
       }
     }

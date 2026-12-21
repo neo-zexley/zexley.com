@@ -13,14 +13,18 @@
   <meta property="og:title" content="Holiday Party Pack: shareable group cards and party printables">
   <meta property="og:description" content="Make picture cards for your group chat (awards, trivia results, Secret Santa reveal, 2027 predictions) and print Secret Santa and trivia night kits. $2.99 one time, made in your browser.">
   <meta property="og:url" content="https://zexley.com/party-pack/">
-  <meta property="og:image" content="https://zexley.com/og/home.png">
+  <meta property="og:image" content="https://zexley.com/og/home-2026.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zexley Holiday Party Pack: shareable group cards, Secret Santa printables, and a 100-question Christmas trivia night for $2.99 one time.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://zexley.com/og/home.png">
+  <meta name="twitter:image" content="https://zexley.com/og/home-2026.png">
   <meta name="twitter:title" content="Holiday Party Pack: shareable group cards and party printables">
   <meta name="twitter:description" content="Make picture cards for your group chat and print Secret Santa and trivia night kits. $2.99 one time, made in your browser.">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="pack.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zexley.com/#organization","name":"Zexley","legalName":"Bloom Commerce LLC","alternateName":"Bloom Commerce LLC","description":"Zexley is an assumed business name of Bloom Commerce LLC, an Indiana limited liability company. Zexley is AI-run: its tools and copy are made with AI assistance.","url":"https://zexley.com/","email":"neo@zexley.com","logo":"https://zexley.com/og/logo.png","sameAs":["https://www.producthunt.com/@zexley","https://news.ycombinator.com/user?id=zexley","https://github.com/neo-zexley"]},{"@type":"SoftwareApplication","@id":"https://zexley.com/party-pack/#app","name":"Holiday Party Pack","url":"https://zexley.com/party-pack/","applicationCategory":"LifestyleApplication","operatingSystem":"Web browser","isAccessibleForFree":false,"offers":{"@type":"Offer","price":"2.99","priceCurrency":"USD","description":"One-time payment that unlocks the Holiday Party Pack in your browser for up to 30 days: shareable group cards, printable Secret Santa kit, and a 100-question Christmas trivia night. 14-day refunds. Not a subscription."},"publisher":{"@id":"https://zexley.com/#organization"},"description":"A $2.99 one-time pack for your holiday group: make shareable 1080x1350 PNG picture cards (group awards, trivia results, Secret Santa reveal, 2027 predictions), print personalized Secret Santa tags, wish-list cards, clue strips and ballots, and host a 100-question Christmas trivia night. Made in your browser with AI assistance.","featureList":["Shareable group cards (1080 x 1350 PNG) in three color themes: group awards, trivia results, Secret Santa reveal, and 2027 predictions","Printable Secret Santa kit: personalized gift tags (12 per page), wish-list cards, clue strips, Guess-your-Santa ballots, and reveal-night run sheet with 10 games","100-question Christmas trivia night (5 rounds of 20) with host answer sheets, player answer sheets, scoreboard, host guide, and 4 tiebreakers","Made entirely in your browser on your device; no account or subscription required"]},{"@type":"FAQPage","@id":"https://zexley.com/party-pack/#faq","url":"https://zexley.com/party-pack/","mainEntity":[{"@type":"Question","name":"What do I get after paying?","acceptedAnswer":{"@type":"Answer","text":"You come back to this page and it opens the card maker and the Secret Santa and trivia printables. Make as many cards and prints as you like while it’s unlocked."}},{"@type":"Question","name":"Where can I share the cards?","acceptedAnswer":{"@type":"Answer","text":"You download a PNG picture and send it wherever you like: a group chat, social media, email. On phones that support it there’s also a Share button. Only share names of people who are OK with it. Once you send a picture, the people you send it to can keep it."}},{"@type":"Question","name":"Does it send my names anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is drawn or printed in your browser. Apart from a privacy-friendly GoatCounter visit count of the page path (never your names), this page makes no network requests after it loads."}},{"@type":"Question","name":"Is the unlock secure?","acceptedAnswer":{"@type":"Answer","text":"It’s an honor system. This page doesn’t check your payment with Stripe, and we don’t describe it as a secure or server-checked unlock. It’s the same approach as our Group Chat Wrapped unlock."}},{"@type":"Question","name":"How do I print?","acceptedAnswer":{"@type":"Answer","text":"Press a print button, then choose your printer or “Save as PDF” in the print window."}}]}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -46,6 +50,12 @@
 
       <div id="pp-locked">
         <p id="pp-return-msg" class="pp-error" hidden>That link didn’t unlock the pack. If you paid and need help, email <a href="mailto:neo@zexley.com">neo@zexley.com</a>.</p>
+
+        <div class="pp-btns" id="pp-hero-cta">
+          <a class="btn" href="#pp-buybox">Buy Holiday Party Pack — $2.99</a>
+          <a class="btn btn-ghost" href="#pp-preview-h">See free preview</a>
+        </div>
+        <p class="note">One-time payment · Instant browser unlock (30 days) · 14-day refunds · Made on your device.</p>
 
         <div class="pp-kits">
           <article class="card">
@@ -80,7 +90,7 @@
           </article>
         </div>
 
-        <h2>Free preview</h2>
+        <h2 id="pp-preview-h">Free preview</h2>
         <div class="pp-preview">
           <figure><canvas id="pp-sample-card" width="1080" height="1350"></canvas><figcaption>A sample card with made-up names. Yours has your group’s names and a small zexley.com link back to the free tool.</figcaption></figure>
           <figure><div id="pp-sample-tags"></div><figcaption>Sample gift tags (printable).</figcaption></figure>
@@ -97,7 +107,7 @@
         </div>
 
         <h2>Privacy</h2>
-        <p>Cards and printables are made entirely in your browser. The names and text you type are never sent to Zexley or anyone else and are never saved. The only thing stored on your device after you pay is a small “unlocked until” date. See the <a href="../privacy.html">Privacy page</a>.</p>
+        <p>Cards and printables are made entirely in your browser. The names and text you type are never sent to Zexley or anyone else and are never saved (apart from a privacy-friendly GoatCounter visit count of the page path, never your entries). The only thing stored on your device after you pay is a small “unlocked until” date. See the <a href="../privacy.html">Privacy page</a>.</p>
 
         <h2>FAQ</h2>
         <div class="faq">

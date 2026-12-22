@@ -1997,12 +1997,40 @@
 
   function init() {
     applyBrand();
-    var drop = $('#drop'), file = $('#file');
+    var drop = $('.drop'), file = $('#file'); // mobile quick-start (Dec 22, 2026): #drop is now the wrapper around the dashed box
     file.addEventListener('change', function () { handleFiles(file.files); });
     ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
     ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
     drop.addEventListener('drop', function (e) { handleFiles(e.dataTransfer && e.dataTransfer.files); });
     $('#sample').addEventListener('click', function () { handleText($('#sample-chat').textContent, 'WhatsApp Chat - The Puddleworths 🎄 (sample).txt'); });
+    // Mobile quick-start (Track W, staged Dec 22, 2026). Reuses the existing file input and sample button.
+    // No storage, no network request, no tracking. Does nothing on pages without the block.
+    var MQ_PAGE_URL = 'https://zexley.com/wrapped/';
+    (function setupMobileQuickStart() {
+      var choose = $('#mq-choose'), sampleBtn = $('#mq-sample'), copyBtn = $('#mq-copy');
+      if (choose) choose.addEventListener('click', function () { var f = $('#file'); if (f) f.click(); });
+      if (sampleBtn) sampleBtn.addEventListener('click', function () { var s = $('#sample'); if (s) s.click(); });
+      if (!copyBtn) return;
+      var msg = $('#mq-copy-msg'), urlBox = $('#mq-copy-url');
+      function say(text) { if (msg) msg.textContent = text; }
+      function showUrl() { say('Copy this link and open it on your computer:'); if (urlBox) { urlBox.textContent = MQ_PAGE_URL; urlBox.hidden = false; } }
+      function tryShare() {
+        var nav = root.navigator;
+        if (nav && typeof nav.share === 'function') {
+          var p; try { p = nav.share({ url: MQ_PAGE_URL }); } catch (e) { showUrl(); return; }
+          Promise.resolve(p).then(function () { say('Shared. Open the link on your computer.'); }, function () { showUrl(); });
+          return;
+        }
+        showUrl();
+      }
+      copyBtn.addEventListener('click', function () {
+        if (urlBox) urlBox.hidden = true;
+        var c = root.navigator && root.navigator.clipboard, p;
+        if (!c || typeof c.writeText !== 'function') { tryShare(); return; }
+        try { p = c.writeText(MQ_PAGE_URL); } catch (e) { tryShare(); return; }
+        Promise.resolve(p).then(function () { say('Link copied. Open it on your computer: ' + MQ_PAGE_URL); }, tryShare);
+      });
+    })();
     var sp = $('#sample-pair-btn'); // v7: the made-up 1-on-1 sample (Juniper and Wren)
     if (sp && $('#sample-pair')) sp.addEventListener('click', function () { handleText($('#sample-pair').textContent, 'WhatsApp Chat - Wren (sample).txt'); });
     $('#prev').addEventListener('click', function () { show(state.idx - 1); });

@@ -112,6 +112,23 @@ background:radial-gradient(circle at 20% 10%,rgba(217,164,65,.28),transparent 40
 .share-welcome-links{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem}
 .share-welcome-close{padding:.35rem .8rem;font-size:.9rem}
 #deck-msg{background:#e6f2ea;border:1px solid #7aa88c;border-radius:10px;padding:.7rem 1rem;margin:.6rem auto;max-width:26rem;font-weight:600}
+/* Mobile quick-start (Track W, staged Dec 22, 2026): hidden on desktop with a mouse; shown on touch (coarse pointer) screens and screens up to 760px wide. */
+.mq-start{display:none;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ember);border-radius:10px;padding:1rem 1.1rem;margin:1.2rem 0 .4rem}
+.mq-start h2{font-size:1.3rem}
+.mq-start ol{padding-left:1.3rem;margin:.3rem 0 .8rem}
+.mq-start li{margin:.3rem 0}
+.mq-actions{display:flex;flex-direction:column;gap:.6rem;margin:.6rem 0}
+.mq-actions .btn{display:block;width:100%;text-align:center;padding:.95rem 1rem;font-size:1.08rem}
+.mq-other{border-top:1px solid var(--line);padding-top:.8rem;margin:.9rem 0 .4rem}
+.mq-copy{padding:.6rem 1rem;font-size:.98rem}
+.mq-msg:empty{display:none}
+.mq-url{font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;background:var(--paper);border:1px dashed var(--line);border-radius:6px;padding:.4rem .6rem}
+.dz-tap{display:none}
+@media (pointer:coarse),(max-width:760px){
+.mq-start{display:block}
+.dz-drag{display:none}
+.dz-tap{display:inline}
+}
 </style>
     <style>
       .example-deck{margin:1.4rem 0;padding:1rem 1.1rem 1.1rem;background:var(--card,#fffaf3);border:1px solid var(--line,#e6dccb);border-radius:14px}
@@ -178,14 +195,35 @@ background:radial-gradient(circle at 20% 10%,rgba(217,164,65,.28),transparent 40
       <p class="btn-row" style="margin:.6rem 0 0"><a class="btn" href="#drop">Make yours: drop your chat below</a></p>
     </section>
 
-    <div class="drop" id="drop">
-      <p style="margin:0 0 .4rem">Drag your exported chat here (WhatsApp <b>.txt</b> or <b>.zip</b>, Telegram <b>result.json</b>, Instagram / Messenger <b>.zip</b> or <b>message_1.json</b>, your Discord data package <b>.zip</b>, or an iMessage chat saved as a <b>.txt</b> on a Mac with imessage-exporter)</p>
+    <div id="drop">
+    <section class="mq-start" id="phone-start" aria-labelledby="phone-start-h">
+      <h2 id="phone-start-h">On your phone?</h2>
+      <p style="margin:.2rem 0 .4rem">WhatsApp chats are quick to export from a phone. Three steps:</p>
+      <ol>
+        <li>Open the chat in WhatsApp.</li>
+        <li><b>iPhone:</b> tap the group name (or contact name) &rarr; <i>Export Chat</i> &rarr; <i>Without Media</i>. <b>Android:</b> &#8942; menu &rarr; <i>More</i> &rarr; <i>Export chat</i> &rarr; <i>Without media</i>.</li>
+        <li>Save the file to your phone (for example the Files app), then tap <b>Choose your WhatsApp export</b> and pick that <b>.zip</b> or <b>.txt</b>.</li>
+      </ol>
+      <div class="mq-actions">
+        <button class="btn mq-choose" id="mq-choose" type="button">Choose your WhatsApp export</button>
+        <button class="btn btn-ghost" id="mq-sample" type="button">Try it with a sample chat first</button>
+      </div>
+      <p class="small" style="margin:.3rem 0 0">The sample is a made-up family chat, so you can see the slides before choosing a file. The first 4 slides of any recap are free.</p>
+      <p class="mq-other">Using Instagram, Messenger, Telegram, Discord or iMessage? Those exports are easier to make on a computer. Copy this page&#x27;s link and open it there.</p>
+      <p style="margin:.4rem 0"><button class="btn btn-ghost mq-copy" id="mq-copy" type="button">Copy link to open on your computer</button></p>
+      <p class="small mq-msg" id="mq-copy-msg" role="status" aria-live="polite" style="margin:.3rem 0"></p>
+      <p class="small mq-url" id="mq-copy-url" hidden></p>
+    </section>
+
+    <div class="drop">
+      <p style="margin:0 0 .4rem"><span class="dz-drag">Drag your exported chat here</span><span class="dz-tap">Tap to choose your exported chat</span> (WhatsApp <b>.txt</b> or <b>.zip</b>, Telegram <b>result.json</b>, Instagram / Messenger <b>.zip</b> or <b>message_1.json</b>, your Discord data package <b>.zip</b>, or an iMessage chat saved as a <b>.txt</b> on a Mac with imessage-exporter)</p>
       <input type="file" id="file" multiple accept=".txt,.zip,.json,.csv,text/plain,text/csv,application/zip,application/json">
       <label for="file">or choose a file</label>
       <p class="or">— or —</p>
       <button class="btn" id="sample" type="button">Try with a sample chat</button>
       <button class="btn btn-ghost" id="sample-pair-btn" type="button">Try a 1-on-1 sample</button>
       <p class="small" style="margin:.5rem 0 0">The samples are made up: a family chat (the “Puddleworths”) and a 1-on-1 chat (“Juniper and Wren”). No real people.</p>
+    </div>
     </div>
     <p id="status" class="status" role="status" aria-live="polite"></p>
     <div class="card" id="picker" hidden>

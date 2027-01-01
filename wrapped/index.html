@@ -117,6 +117,10 @@ background:radial-gradient(circle at 20% 10%,rgba(217,164,65,.28),transparent 40
 .mq-start h2{font-size:1.3rem}
 .mq-start ol{padding-left:1.3rem;margin:.3rem 0 .8rem}
 .mq-start li{margin:.3rem 0}
+.period-pick{border:1px solid var(--line);border-radius:10px;padding:.6rem 1rem .7rem;margin:.8rem 0 .2rem;background:var(--card)}
+.period-pick legend{font-weight:700;padding:0 .3rem}
+.period-pick label{display:inline-block;margin:.2rem 1.2rem .2rem 0;cursor:pointer}
+.period-pick input{margin-right:.35rem;vertical-align:middle}
 .mq-actions{display:flex;flex-direction:column;gap:.6rem;margin:.6rem 0}
 .mq-actions .btn{display:block;width:100%;text-align:center;padding:.95rem 1rem;font-size:1.08rem}
 .mq-other{border-top:1px solid var(--line);padding-top:.8rem;margin:.9rem 0 .4rem}
@@ -224,6 +228,12 @@ background:radial-gradient(circle at 20% 10%,rgba(217,164,65,.28),transparent 40
       <button class="btn btn-ghost" id="sample-pair-btn" type="button">Try a 1-on-1 sample</button>
       <p class="small" style="margin:.5rem 0 0">The samples are made up: a family chat (the “Puddleworths”) and a 1-on-1 chat (“Juniper and Wren”). No real people.</p>
     </div>
+    <fieldset class="period-pick" id="period-pick">
+      <legend>Which dates should your recap count?</legend>
+      <label><input type="radio" name="period" value="year" checked> Calendar year 2026 (default)</label>
+      <label><input type="radio" name="period" value="12m"> Past 12 months</label>
+      <p class="small" style="margin:.3rem 0 0">“Past 12 months” counts the 365 days up to your chat’s last message, so it works for recaps in any month. Like everything else here, the choice stays on your device.</p>
+    </fieldset>
     </div>
     <p id="status" class="status" role="status" aria-live="polite"></p>
     <div class="card" id="picker" hidden>

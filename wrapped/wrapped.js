@@ -32,6 +32,7 @@
   var PAIR_BRAND = 'Two of Us Wrapped 2026';
   var FREE_SLIDES = 4;
   var TARGET_YEAR = 2026;
+  var PERIOD_12M_DAYS = 365; // past-12-months (draft): window length in days, ending at the chat's last message
   // BRAND_NAME: the one place the product name lives. Used for the page title, headings,
   // slide 1, the share image and the download filename.
   var BRAND_NAME = 'Group Chat Wrapped 2026';
@@ -728,7 +729,17 @@
     var inYear = all.filter(function (m) { return m.y === year; });
     var usedYear = inYear.length > 0;
     var msgs = usedYear ? inYear : all;
+    // past-12-months (draft, Jan 2027): opt-in only. opts.period === '12m' counts the 365 days ending at the
+    // chat's last message: (last.t - 365 days, last.t]. The default (no opts.period) is unchanged: calendar year.
+    var win = null;
+    if (opts.period === '12m' && all.length) {
+      var wEnd = all[all.length - 1].t, wStart = wEnd - PERIOD_12M_DAYS * 86400000;
+      win = { start: wStart, end: wEnd };
+      msgs = all.filter(function (m) { return m.t > wStart && m.t <= wEnd; });
+      usedYear = true; // labels use "past 12 months" (periodLabel), never "all time"
+    }
     var S = { year: year, usedYear: usedYear, total: msgs.length, totalAll: all.length, groupName: parsed.groupName, dateOrder: parsed.dateOrder };
+    if (win) { S.period = '12m'; S.windowStart = win.start; S.windowEnd = win.end; }
     if (!msgs.length) { S.empty = true; return S; }
     S.first = msgs[0].t; S.last = msgs[msgs.length - 1].t;
     var people = {}, dayCount = {}, hourCount = new Array(24).fill(0), wdCount = new Array(7).fill(0), emojis = {}, words = {};
@@ -853,6 +864,20 @@
   function priceFor(S) { return isPair(S) ? PAIR_PRICE : PRICE; }
   function linkFor(S) { return isPair(S) ? PAIR_PAYMENT_LINK : PAYMENT_LINK; }
   function brandFor(S) { return isPair(S) ? PAIR_BRAND : BRAND_NAME; }
+  // past-12-months (draft): period label used in "messages in ..." lines, and the slide-1 note.
+  function is12m(S) { return !!S && S.period === '12m'; }
+  function periodLabel(S) { return is12m(S) ? 'the past 12 months' : S.usedYear ? String(S.year) : 'all time'; }
+  function summaryTitle(S) { return is12m(S) ? 'Your past 12 months in one slide' : 'Your ' + (S.usedYear ? String(S.year) : 'all time') + ' in one slide'; }
+  function periodNote(S) {
+    if (!is12m(S)) return null;
+    var start = typeof S.windowStart === 'number' ? S.windowStart : S.first, end = typeof S.windowEnd === 'number' ? S.windowEnd : S.last;
+    var left = S.totalAll - S.total;
+    return 'Counting the past 12 months: ' + fmtDate(start + 86400000) + ' to ' + fmtDate(end) + (left > 0 ? ' (' + nf(left) + ' older message' + (left === 1 ? '' : 's') + ' left out).' : '.');
+  }
+  // Reads ?period=12m from the address (client-side only; query strings are not counted by GoatCounter). Stores and sends nothing.
+  function periodFromSearch(search) {
+    return String(search || '').replace(/^\?/, '').split('&').some(function (kv) { return kv === 'period=12m'; }) ? '12m' : 'year';
+  }
 
   // ---------- Awards (kind, never about appearance or identity) ----------
   var AWARDS = [
@@ -1102,6 +1127,7 @@
     o.topEmojis = (S.topEmojis || []).map(function (e) { return { key: e.key, count: e.count }; });
     o.topWords = (S.topWords || []).map(function (e) { return { key: e.key, count: e.count }; });
     o.awards = (S.awards || []).map(function (a) { return pick(a, ['id', 'emoji', 'title', 'winner', 'short', 'line']); });
+    if (S.period === '12m') { o.period = '12m'; if (typeof S.windowStart === 'number') o.windowStart = S.windowStart; if (typeof S.windowEnd === 'number') o.windowEnd = S.windowEnd; } // past-12-months (draft): only added in 12m mode
     if (S.pair) o.pair = pick(S.pair, ['names', 'counts', 'starts', 'startTotal', 'reply', 'hearts', 'laughs', 'questions', 'goodnights', 'goodmornings']); // v7: counts only
     return o;
   }
@@ -1297,6 +1323,7 @@
     parseDiscord: parseDiscord, parseDce: parseDce, parseCsv: parseCsv, discordCsvRows: discordCsvRows, snowflakeMs: snowflakeMs, discordTsMs: discordTsMs, discordText: discordText,
     discordParsed: discordParsed, discordChannelInfo: discordChannelInfo, isDiscordRows: isDiscordRows, isDceJson: isDceJson, sniffJson: sniffJson, SELF_AWARDS: SELF_AWARDS, assignSelfAwards: assignSelfAwards, placesText: placesText };
   api.isShareRef = isShareRef; // share-welcome v1
+  api.is12m = is12m; api.periodLabel = periodLabel; api.summaryTitle = summaryTitle; api.periodNote = periodNote; api.periodFromSearch = periodFromSearch; api.PERIOD_12M_DAYS = PERIOD_12M_DAYS; // past-12-months (draft)
   // share-loop v2: "Share the link" shares ONLY the page link and a one-line invite (never chat content, names or stats).
   // Web Share API when present, else the clipboard, else the link is shown to copy by hand. No storage, no request, no tracking.
   var INVITE_TEXT = 'Make a year-in-review recap for your group chat. It runs on your device, and your chat is never uploaded.';
@@ -1348,7 +1375,8 @@
       var im = /^(?:.*[\\/])?(.+) - \d+\.txt$/i.exec(label);
       if (im) parsed.groupName = im[1];
     }
-    var S = computeStats(parsed);
+    var S = computeStats(parsed, { period: currentPeriod() }); // past-12-months (draft): default period = calendar year
+    state.parsed = parsed; state.parsedLabel = label;
     if (S.empty) { setStatus((parsed.format === 'discord' ? 'We could not find any messages from you in that Discord file. Make sure your data request included Messages, then drop the whole data package .zip (or a messages.json from inside its Messages folder).' : parsed.format === 'dce' ? 'We could not find any messages in that file.' : parsed.format === 'telegram' ? 'We could not find any messages in that Telegram export. Make sure it is a group or chat export from Telegram Desktop in the "Machine-readable JSON" format.' : parsed.format === 'meta' ? 'We could not find any messages in that Instagram or Messenger chat. Make sure your download includes Messages and covers the dates you want.' : parsed.format === 'imessage' ? 'We could not find any messages in that iMessage file. Make sure it is one conversation\u2019s .txt file from imessage-exporter (made with -f txt), not orphaned.txt.' : 'We could not find any chat messages in that file. Make sure it is a WhatsApp "Export chat" file (.txt or .zip), a Telegram Desktop JSON export (result.json), an Instagram / Messenger JSON download (.zip or message_1.json), a Discord data package (.zip, messages.json or messages.csv), or an iMessage .txt file from imessage-exporter.'), true); return; }
     $('#picker').hidden = true;
     state.stats = S;
@@ -1477,14 +1505,15 @@
 
   // v6: the personal Discord deck. Same free/locked split (first 4 free) and the same lock, share and storage code.
   function selfSlides(S) {
-    var slides = [], yr = S.usedYear ? String(S.year) : 'all time', name = S.groupName || 'Your year on Discord';
+    var slides = [], yr = periodLabel(S), name = S.groupName || 'Your year on Discord';
     var top = (S.topChannels || [])[0];
     var s1 = slide('intro', BRAND_NAME);
     s1.inner.appendChild(el('h2', 'slide-title', name));
     big(s1.inner, nf(S.total), 'messages you sent in ' + yr);
     s1.inner.appendChild(el('p', 'slide-sub', placesText(S) + ' · ' + plural(S.activeDays, 'active day')));
     s1.inner.appendChild(el('p', 'slide-note self-note', SELF_NOTE));
-    if (!S.usedYear) s1.inner.appendChild(el('p', 'slide-note', 'No ' + S.year + ' messages found, so this covers everything: ' + fmtDate(S.first) + ' to ' + fmtDate(S.last) + '.'));
+    if (is12m(S)) s1.inner.appendChild(el('p', 'slide-note', periodNote(S)));
+    else if (!S.usedYear) s1.inner.appendChild(el('p', 'slide-note', 'No ' + S.year + ' messages found, so this covers everything: ' + fmtDate(S.first) + ' to ' + fmtDate(S.last) + '.'));
     else if (S.totalAll > S.total) s1.inner.appendChild(el('p', 'slide-note', 'Counting ' + S.year + ' only (' + nf(S.totalAll - S.total) + ' older messages left out).'));
     slides.push(s1);
 
@@ -1546,7 +1575,7 @@
       slides.push(sa);
     }
 
-    var ss = slide('summary', 'Your ' + yr + ' in one slide');
+    var ss = slide('summary', summaryTitle(S));
     ss.inner.appendChild(el('h2', 'slide-title', name));
     var grid = el('dl', 'sum');
     [['Messages', nf(S.total)], ['Top channel', top ? top.label : '—'], ['Busiest day', fmtDate(S.busiestDay.t)], ['Streak', plural(S.streak.len, 'day')], ['Emoji', S.topEmojis[0] ? S.topEmojis[0].key : '—'], ['Word', S.topWords[0] ? S.topWords[0].key : '—']].forEach(function (r) { grid.appendChild(el('dt', null, r[0])); grid.appendChild(el('dd', null, r[1])); });
@@ -1571,12 +1600,13 @@
     parent.appendChild(bars);
   }
   function pairSlides(S) {
-    var P = S.pair, slides = [], yr = S.usedYear ? String(S.year) : 'all time', duo = P.names.join(' & ');
+    var P = S.pair, slides = [], yr = periodLabel(S), duo = P.names.join(' & ');
     var s1 = slide('intro', PAIR_BRAND);
     s1.inner.appendChild(el('h2', 'slide-title', duo));
     big(s1.inner, nf(S.total), 'messages between you in ' + yr);
     s1.inner.appendChild(el('p', 'slide-sub', plural(S.activeDays, 'day') + ' you talked · about ' + (Math.round(S.perDay * 10) / 10) + ' messages a day'));
-    if (!S.usedYear) s1.inner.appendChild(el('p', 'slide-note', 'No ' + S.year + ' messages found, so this covers everything: ' + fmtDate(S.first) + ' to ' + fmtDate(S.last) + '.'));
+    if (is12m(S)) s1.inner.appendChild(el('p', 'slide-note', periodNote(S)));
+    else if (!S.usedYear) s1.inner.appendChild(el('p', 'slide-note', 'No ' + S.year + ' messages found, so this covers everything: ' + fmtDate(S.first) + ' to ' + fmtDate(S.last) + '.'));
     else if (S.totalAll > S.total) s1.inner.appendChild(el('p', 'slide-note', 'Counting ' + S.year + ' only (' + nf(S.totalAll - S.total) + ' older messages left out).'));
     slides.push(s1);
 
@@ -1643,7 +1673,7 @@
       slides.push(sa);
     }
 
-    var ss = slide('summary', 'Your ' + yr + ' in one slide');
+    var ss = slide('summary', summaryTitle(S));
     ss.inner.appendChild(el('h2', 'slide-title', duo));
     var grid = el('dl', 'sum');
     [['Messages', nf(S.total)], ['First to text', ft], ['Busiest day', fmtDate(S.busiestDay.t)], ['Streak', plural(S.streak.len, 'day')], ['Emoji', S.topEmojis[0] ? S.topEmojis[0].key : '—'], ['Word', S.topWords[0] ? S.topWords[0].key : '—']].forEach(function (r) { grid.appendChild(el('dt', null, r[0])); grid.appendChild(el('dd', null, r[1])); });
@@ -1662,14 +1692,15 @@
   function buildSlides(S) {
     var name = S.groupName || 'Your group chat';
     var slides = S.selfOnly ? selfSlides(S) : isPair(S) ? pairSlides(S) : [];
-    var yr = S.usedYear ? String(S.year) : 'all time';
+    var yr = periodLabel(S);
     if (!S.selfOnly && !isPair(S)) {
 
     var s1 = slide('intro', BRAND_NAME);
     s1.inner.appendChild(el('h2', 'slide-title', name));
     big(s1.inner, nf(S.total), 'messages in ' + yr);
     s1.inner.appendChild(el('p', 'slide-sub', plural(S.people.length, 'person', 'people') + ' · ' + plural(S.activeDays, 'active day')));
-    if (!S.usedYear) s1.inner.appendChild(el('p', 'slide-note', 'No ' + S.year + ' messages found, so this covers everything: ' + fmtDate(S.first) + ' to ' + fmtDate(S.last) + '.'));
+    if (is12m(S)) s1.inner.appendChild(el('p', 'slide-note', periodNote(S)));
+    else if (!S.usedYear) s1.inner.appendChild(el('p', 'slide-note', 'No ' + S.year + ' messages found, so this covers everything: ' + fmtDate(S.first) + ' to ' + fmtDate(S.last) + '.'));
     else if (S.totalAll > S.total) s1.inner.appendChild(el('p', 'slide-note', 'Counting ' + S.year + ' only (' + nf(S.totalAll - S.total) + ' older messages left out).'));
     slides.push(s1);
 
@@ -1731,7 +1762,7 @@
       slides.push(sa);
     }
 
-    var ss = slide('summary', 'Your ' + yr + ' in one slide');
+    var ss = slide('summary', summaryTitle(S));
     ss.inner.appendChild(el('h2', 'slide-title', name));
     var grid = el('dl', 'sum');
     [['Messages', nf(S.total)], ['Top talker', S.topTalker.name], ['Busiest day', fmtDate(S.busiestDay.t)], ['Streak', plural(S.streak.len, 'day')], ['Emoji', S.topEmojis[0] ? S.topEmojis[0].key : '—'], ['Word', S.topWords[0] ? S.topWords[0].key : '—']].forEach(function (r) { grid.appendChild(el('dt', null, r[0])); grid.appendChild(el('dd', null, r[1])); });
@@ -1857,6 +1888,8 @@
 
   function restore(rec) {
     scheduleExpiry(rec);
+    state.parsed = null; // restored from saved stats: the chat itself is not kept, so the period cannot be recomputed
+    syncPeriodControl(is12m(rec.stats) ? '12m' : 'year');
     state.stats = rec.stats; state.unlocked = !!rec.paid && covers(rec.paidPlan, rec.stats);
     showDeck(rec.stats);
   }
@@ -1903,7 +1936,7 @@
     var title = pair ? pair.names.join(' & ') : !self ? S.groupName : (S.channelCount === 1 && top && top.kind === 'server' ? top.label : 'My year on Discord');
     x.fillStyle = '#fffaf2'; x.font = '700 84px ' + serif; x.fillText(fitText(x, title || (self ? 'My year on Discord' : 'Our group chat'), 960), 540, 250);
     x.font = '700 200px ' + serif; x.fillStyle = '#fffaf2'; x.fillText(nf(S.total), 540, 470);
-    x.font = '400 44px ' + sans; x.fillStyle = '#e8dcc6'; x.fillText((self ? 'messages I sent' : pair ? 'messages between us' : 'messages') + (S.usedYear ? ' in ' + S.year : ' (all time)'), 540, 535);
+    x.font = '400 44px ' + sans; x.fillStyle = '#e8dcc6'; x.fillText((self ? 'messages I sent' : pair ? 'messages between us' : 'messages') + (is12m(S) ? ' in the past 12 months' : S.usedYear ? ' in ' + S.year : ' (all time)'), 540, 535);
     if (self) { x.font = '400 28px ' + sans; x.fillStyle = '#b8ab92'; x.fillText('only my own messages, from my Discord data package', 540, 580); } // v6
     var rows = [pair ? ['First to text', firstTexter(pair)] : [self ? 'Top channel' : 'Top talker', self ? shareChannel(top) : S.topTalker.name], ['Busiest day', fmtDate(S.busiestDay.t)], ['Longest streak', plural(S.streak.len, 'day')], ['Emoji of the year', S.topEmojis[0] ? S.topEmojis[0].key : '—'], ['Word of the year', S.topWords[0] ? S.topWords[0].key : '—']];
     var y = 630; // v4: whole layout moved up to make room for the "Make yours" band + QR
@@ -1995,8 +2028,32 @@
     var x = $('#share-welcome-close'); if (x) x.addEventListener('click', function () { b.hidden = true; });
   }
 
+  // past-12-months (draft): the period choice lives only in this page view (and inside saved stats at checkout).
+  var chosenPeriod = 'year';
+  function currentPeriod() { return chosenPeriod === '12m' ? '12m' : 'year'; }
+  function syncPeriodControl(p) {
+    chosenPeriod = p === '12m' ? '12m' : 'year';
+    var r = doc.querySelectorAll('input[name="period"]');
+    for (var i = 0; i < r.length; i++) r[i].checked = r[i].value === chosenPeriod;
+  }
+  function setupPeriod() {
+    syncPeriodControl(periodFromSearch(root.location.search));
+    var r = doc.querySelectorAll('input[name="period"]');
+    for (var i = 0; i < r.length; i++) r[i].addEventListener('change', function () {
+      if (!this.checked) return;
+      chosenPeriod = this.value === '12m' ? '12m' : 'year';
+      if (state.parsed && !$('#deck').hidden) {
+        var keep = state.idx, S = computeStats(state.parsed, { period: currentPeriod() });
+        if (!S.empty) { state.stats = S; state.unlocked = state.paidMarker && covers(state.paidPlan, S); showDeck(S); show(keep); }
+      } else if (!state.parsed && state.stats && !$('#deck').hidden) {
+        setStatus('This recap was reopened from saved stats, so its dates can\u2019t be changed here. Load your chat again to pick a different period.');
+      }
+    });
+  }
+
   function init() {
     applyBrand();
+    setupPeriod();
     var drop = $('.drop'), file = $('#file'); // mobile quick-start (Dec 22, 2026): #drop is now the wrapper around the dashed box
     file.addEventListener('change', function () { handleFiles(file.files); });
     ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
